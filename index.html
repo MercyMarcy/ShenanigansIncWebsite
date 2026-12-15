@@ -18,8 +18,7 @@ h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;m
 h2{font-size:clamp(32px,6vw,52px)}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;font:700 17px Rubik,sans-serif;text-decoration:none;color:#fff;background:var(--pop);border:3px solid var(--line);box-shadow:5px 5px 0 var(--shadow);border-radius:14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:8px 8px 0 var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;font:700 17px Rubik,sans-serif;text-decoration:none;color:#fff;background:var(--pop);border:3px solid var(--line);box-shadow:5px 5px 0 var(--shadow);border-radius:14px;cursor:pointer}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
 :focus-visible{outline:3px dashed var(--pop);outline-offset:3px}
 .sec{padding:clamp(56px,9vw,104px) 0;border-top:4px solid var(--line)}
@@ -36,7 +35,6 @@ nav .wrap{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;min-heigh
 .logo img{width:44px;height:44px;flex:none;border-radius:12px;border:3px solid var(--line)}
 nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:700;flex-wrap:wrap}
 nav ul a{text-decoration:none;padding:10px 2px;display:inline-block}
-nav ul a:hover{text-decoration:underline wavy var(--pop) 2px;text-underline-offset:6px}
 nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 @media(max-width:620px){nav ul{order:3;width:100%;justify-content:space-between}}
 </style>
@@ -62,22 +60,19 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .hero h1{font-size:min(96px,12.4cqi);line-height:.95}
 .hero h1 span{display:inline-block;transform:rotate(-3deg);background:var(--ink);color:var(--bg);padding:2px 14px 6px;margin-top:8px;border-radius:8px}
 .hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:22px 0 28px}
+.games{list-style:none;padding:0;margin:22px 0 28px;display:flex;flex-wrap:wrap;gap:10px}
+.games li{color:#111;font-weight:700;font-size:16px;padding:6px 14px;border:3px solid var(--line);border-radius:99px}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .fine{font-size:13px;margin-top:22px;opacity:.8}
-.art{width:100%;height:auto;display:block;filter:drop-shadow(8px 8px 0 var(--shadow))}
-.wob{transform-origin:center;transform-box:fill-box;animation:wob 2.6s ease-in-out infinite}
-.wob.b{animation-delay:-1.3s}
-@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
-.puff{animation:puff 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes puff{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin:0 auto}}
+.art{width:100%;max-width:480px;height:auto;display:block;margin-left:auto;border:5px solid var(--line);border-radius:28px;box-shadow:10px 10px 0 var(--shadow)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:360px;margin:0 auto}}
 </style>
 <header class="hero" id="top">
   <div class="wrap">
     <div class="copy">
       <h1>Shenanigans<br><span>Inc.</span></h1>
-      <p>A little hub for a pile of game servers, led by our custom weapons servers on TF2 Classified. Also: Garry's Mod, modded Minecraft and Unturned.</p>
+      <ul class="games"><li style="background:#ff9a3c">TF2 Classified Custom Weapons</li><li style="background:#3ad1ff">Garry's Mod</li><li style="background:#7cff4f">Modded Minecraft</li><li style="background:#c9a7ff">Unturned Vanilla+</li></ul>
       <div class="row">
         <a class="btn" href="https://discord.gg/sinc">Join the Discord</a>
         <a class="btn ghost" href="#servers">See the servers</a>
@@ -85,36 +80,14 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <p class="fine">discord.gg/sinc &middot; a totally legitimate business, we promise</p>
     </div>
 
-    <svg class="art" viewBox="0 0 560 480" role="img" aria-label="A cartoon office building with a Shenanigans Inc sign, smoke puffing from the roof and a stamp reading Certified Shenanigans">
-      <rect x="0" y="0" width="560" height="480" rx="28" fill="#3ad1ff" stroke="#111" stroke-width="5"/>
-      <circle cx="470" cy="80" r="40" fill="#fff36b" stroke="#111" stroke-width="4"/>
-      <g class="puff"><circle cx="150" cy="70" r="26" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="182" cy="56" r="30" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="214" cy="74" r="22" fill="#fff" stroke="#111" stroke-width="4"/></g>
-      <rect x="0" y="400" width="560" height="80" fill="#7cff4f" stroke="#111" stroke-width="5"/>
-      <rect x="186" y="96" width="34" height="60" fill="#888" stroke="#111" stroke-width="4" transform="rotate(-6 203 126)"/>
-      <path d="M120 150 L420 132 L440 410 L104 410 Z" fill="#ff2e88" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="140" y="160" width="270" height="56" rx="10" fill="#111" transform="rotate(-3 275 188)"/>
-      <text x="275" y="203" text-anchor="middle" font-family="Bungee,Impact" font-size="38" fill="#ffd400" transform="rotate(-3 275 188)">SINC HQ</text>
-      <g stroke="#111" stroke-width="4">
-        <rect x="140" y="236" width="56" height="48" fill="#fff36b"/><rect x="216" y="232" width="56" height="48" fill="#3ad1ff"/><rect x="292" y="228" width="56" height="48" fill="#fff36b"/><rect x="366" y="224" width="52" height="48" fill="#3ad1ff"/>
-        <rect x="140" y="304" width="56" height="48" fill="#3ad1ff"/><rect x="292" y="298" width="56" height="48" fill="#3ad1ff"/><rect x="368" y="294" width="54" height="48" fill="#fff36b"/>
-        <rect x="222" y="330" width="56" height="80" fill="#111"/>
-      </g>
-      <path d="M244 290 l10 -26 l8 22 l22 -12 l-10 22 l26 6 l-26 8 l12 22 l-24 -10 l-8 24 l-8 -24 l-24 10 l12 -22 l-26 -8 l26 -6 l-12 -22 z" fill="#ffd400" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-      <text x="256" y="300" text-anchor="middle" font-family="Bungee,Impact" font-size="16" fill="#111">POW</text>
-      <g class="wob"><rect x="30" y="250" width="52" height="34" rx="6" fill="#fff" stroke="#111" stroke-width="4"/><text x="56" y="273" text-anchor="middle" font-family="Bungee,Impact" font-size="13" fill="#111">TF2C</text></g>
-      <g class="wob b"><rect x="470" y="200" width="66" height="34" rx="6" fill="#7cff4f" stroke="#111" stroke-width="4"/><text x="503" y="223" text-anchor="middle" font-family="Bungee,Impact" font-size="13" fill="#111">GMOD</text></g>
-      <g class="wob"><rect x="464" y="300" width="64" height="34" rx="6" fill="#fff36b" stroke="#111" stroke-width="4"/><text x="496" y="323" text-anchor="middle" font-family="Bungee,Impact" font-size="13" fill="#111">MC</text></g>
-      <g transform="rotate(-14 110 420)"><rect x="18" y="392" width="200" height="56" rx="10" fill="#fff" stroke="#ff2e88" stroke-width="5" stroke-dasharray="2 0"/><rect x="26" y="400" width="184" height="40" rx="6" fill="none" stroke="#ff2e88" stroke-width="2"/><text x="118" y="426" text-anchor="middle" font-family="Bungee,Impact" font-size="14" textLength="168" lengthAdjust="spacingAndGlyphs" fill="#ff2e88">CERTIFIED SHENANIGANS</text></g>
-      <g fill="#111"><rect x="60" y="120" width="12" height="12" transform="rotate(20 66 126)"/><rect x="500" y="150" width="10" height="10" transform="rotate(40 505 155)" fill="#ff2e88"/><circle cx="90" cy="190" r="6" fill="#fff"/><rect x="430" y="380" width="12" height="12" transform="rotate(10 436 386)" fill="#ff2e88"/><circle cx="500" cy="420" r="7"/></g>
-    </svg>
+    <img class="art" src="hero.jpg" alt="Shenanigans Inc server icon" width="720" height="720">
   </div>
 </header>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px;margin-top:40px}
-.srv{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--shadow);padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+.srv{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--shadow);padding:22px;display:flex;flex-direction:column;gap:10px}
 .srv:nth-child(3n+1){transform:rotate(-1.2deg)}.srv:nth-child(3n+2){transform:rotate(.8deg)}.srv:nth-child(3n){transform:rotate(-.4deg)}
-.srv:hover{transform:rotate(0) translateY(-4px)}
 .tag{align-self:flex-start;font-weight:700;font-size:14px;padding:3px 12px;border:2px solid var(--line);border-radius:99px;color:#111}
 .srv h3{font-size:24px}
 .addr{display:flex;gap:8px;align-items:stretch;margin-top:auto;padding-top:8px}
@@ -122,6 +95,7 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .addr button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer}
 .hint{font-size:14px;opacity:.8;margin:0}
 .soon{border-style:dashed;box-shadow:none}
+.mods{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .srv{position:relative}
 .wacky{position:absolute;top:-14px;right:-8px;background:var(--pop);color:#fff;font:15px Bungee,sans-serif;padding:6px 12px;border:3px solid var(--line);border-radius:10px;transform:rotate(8deg);box-shadow:3px 3px 0 var(--shadow)}
 </style>
@@ -184,9 +158,6 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .ladder div{display:flex;flex-direction:column;justify-content:flex-end}
 .ladder i{display:block;border:3px solid var(--line);border-radius:10px 10px 0 0;box-shadow:4px 0 0 var(--shadow)}
 .ladder span{font-weight:700;font-size:clamp(13px,1.8vw,16px);text-align:center;padding-top:8px;line-height:1.2}
-.outro{text-align:center;margin-top:44px}
-.outro p{margin:0 auto 6px;max-width:60ch}
-.outro strong{display:block;font:clamp(24px,4vw,34px)/1.1 Bungee,sans-serif;margin-top:14px}
 </style>
 <section class="sec" id="rules">
   <div class="wrap">
@@ -207,7 +178,7 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 
     <div class="sub">
       <h3>Got a problem?</h3>
-      <p>Bring moderation concerns to staff privately, in this order. If nobody gets back to you, you can contact an Owner directly. Please don't hassle staff about decisions in public.</p>
+      <p>Bring moderation concerns to staff privately, in this order. If nobody gets back to you, you can contact Ash/Marcy (Owner) directly. Please don't hassle staff about decisions in public.</p>
       <ol class="path" id="path"></ol>
     </div>
 
@@ -217,10 +188,6 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <div class="ladder" id="ladder"></div>
     </div>
 
-    <div class="outro">
-      <p>By staying in the server, you agree to follow these rules. Rules may be updated at any time.</p>
-      <strong>Have fun, play fair, enjoy the server!</strong>
-    </div>
   </div>
 </section>
 
@@ -234,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 </style>
 <section class="cta">
   <div class="wrap">
-    <h2>Clock in.</h2>
-    <p>Grab a role, find a match and cause some trouble with the rest of us.</p>
+    <h2>Join the community</h2>
+    <p>Hop in the Discord for server updates, upcoming events and people to play with.</p>
     <a class="btn" href="https://discord.gg/sinc">Join discord.gg/sinc</a>
   </div>
 </section>
@@ -256,14 +223,14 @@ const servers=[
   {g:'TF2 Classified',n:'Custom Weapons #3',a:'208.99.4.24:27017',c:'#ff9a3c',h:'connect',w:1},
   {g:"Garry's Mod",n:'Gmod Server',a:'208.99.4.24:29015',c:'#3ad1ff',h:'connect'},
   {g:'Minecraft',n:'Modded Minecraft',a:'sinc.kinetic.host',c:'#7cff4f',h:'mc'},
-  {g:'Unturned',n:'Unturned Server',a:'',c:'#d9d9d9'}
+  {g:'Unturned',n:'Unturned Vanilla+',a:'85568392937160453',c:'#c9a7ff',h:'ut',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3855277122'}
 ];
 document.getElementById('srvList').innerHTML=servers.map((s,i)=>`
   <article class="srv${s.a?'':' soon'}">
     <span class="tag" style="background:${s.c}">${esc(s.g)}</span>${s.w?'<span class="wacky">Wacky maps!</span>':''}
     <h3>${esc(s.n)}</h3>
-    ${s.a?`<p class="hint">${s.h==='mc'?'Multiplayer, Add Server, paste the address.':'Console: connect '+esc(s.a)}</p>
-    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>`
+    ${s.a?`<p class="hint">${s.h==='mc'?'Multiplayer, Add Server, paste the address.':s.h==='ut'?'Paste this direct connect code, or search the server list for <b>Shenanigans Inc [US] Unturned Vanilla+</b>.':'Console: connect '+esc(s.a)}</p>
+    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.mods?`<a class="mods" href="${esc(s.mods)}">Missing mods? Get the Workshop collection</a>`:''}`
     :`<p class="hint">Under construction. Address coming soon; watch the Discord.</p>`}
   </article>`).join('');
 
@@ -339,7 +306,7 @@ const cats=[
 document.getElementById('ruleList').innerHTML=cats.map(c=>`
   <article class="cat"><h3 style="background:${c.c}">${esc(c.h)}</h3><ul>${c.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 
-const path=['Administrator','Senior Administrator','Head Administrator','Staff Manager'];
+const path=['Administrator','Senior Administrator','Head Administrator','Staff Manager','Ash/Marcy (Owner)'];
 document.getElementById('path').innerHTML=path.map(p=>`<li><span>${esc(p)}</span></li>`).join('');
 
 const ladder=[['Warning',22,'#fff36b'],['Mute',40,'#ffd400'],['Kick',58,'#ff9a3c'],['Temp ban',78,'#ff2e88'],['Perm ban',100,'#e0112b']];
