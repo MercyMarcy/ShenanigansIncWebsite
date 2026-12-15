@@ -95,6 +95,9 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .addr button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer}
 .hint{font-size:14px;opacity:.8;margin:0}
 .soon{border-style:dashed;box-shadow:none}
+.fast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px;background:#ff9a3c;color:#111;border:3px solid var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--shadow);padding:20px 24px}
+.fast b{font:22px/1.1 Bungee,sans-serif}
+.fast p{margin:6px 0 0;max-width:56ch}
 .mods{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .srv{position:relative}
 .wacky{position:absolute;top:-14px;right:-8px;background:var(--pop);color:#fff;font:15px Bungee,sans-serif;padding:6px 12px;border:3px solid var(--line);border-radius:10px;transform:rotate(8deg);box-shadow:3px 3px 0 var(--shadow)}
@@ -103,6 +106,10 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
   <div class="wrap">
     <h2>Our servers</h2>
     <p class="lede">Hit Copy, then paste the address into your game. For TF2 Classified and Garry's Mod, open the console and type <code>connect</code> followed by the address.</p>
+    <div class="fast">
+      <div><b>Playing TF2 Classified?</b><p>Download our custom assets ahead of time so you load into the server faster, without waiting on downloads.</p></div>
+      <a class="btn" href="https://github.com/CloverCorp/ShenanigansInc-assets">Get the assets</a>
+    </div>
     <div class="grid" id="srvList"></div>
   </div>
 </section>
@@ -221,16 +228,16 @@ const servers=[
   {g:'TF2 Classified',n:'Custom Weapons #1',a:'208.99.4.24:27015',c:'#ff9a3c',h:'connect'},
   {g:'TF2 Classified',n:'Custom Weapons #2',a:'208.99.4.24:27016',c:'#ff9a3c',h:'connect'},
   {g:'TF2 Classified',n:'Custom Weapons #3',a:'208.99.4.24:27017',c:'#ff9a3c',h:'connect',w:1},
-  {g:"Garry's Mod",n:'Gmod Server',a:'208.99.4.24:29015',c:'#3ad1ff',h:'connect'},
-  {g:'Minecraft',n:'Modded Minecraft',a:'sinc.kinetic.host',c:'#7cff4f',h:'mc'},
-  {g:'Unturned',n:'Unturned Vanilla+',a:'85568392937160453',c:'#c9a7ff',h:'ut',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3855277122'}
+  {g:"Garry's Mod",n:'Gmod Server',a:'208.99.4.24:29015',c:'#3ad1ff',h:'connect',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3850842994',ml:'Missing content? Get the Workshop collection'},
+  {g:'Minecraft',n:'Modded Minecraft',a:'sinc.kinetic.host',c:'#7cff4f',h:'mc',mods:'https://www.curseforge.com/minecraft/modpacks/linggango',ml:'Get the Linggango modpack on CurseForge'},
+  {g:'Unturned',n:'Unturned Vanilla+',a:'85568392937160453',c:'#c9a7ff',h:'ut',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3855277122',ml:'Missing mods? Get the Workshop collection'}
 ];
 document.getElementById('srvList').innerHTML=servers.map((s,i)=>`
   <article class="srv${s.a?'':' soon'}">
     <span class="tag" style="background:${s.c}">${esc(s.g)}</span>${s.w?'<span class="wacky">Wacky maps!</span>':''}
     <h3>${esc(s.n)}</h3>
-    ${s.a?`<p class="hint">${s.h==='mc'?'Multiplayer, Add Server, paste the address.':s.h==='ut'?'Paste this direct connect code, or search the server list for <b>Shenanigans Inc [US] Unturned Vanilla+</b>.':'Console: connect '+esc(s.a)}</p>
-    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.mods?`<a class="mods" href="${esc(s.mods)}">Missing mods? Get the Workshop collection</a>`:''}`
+    ${s.a?`<p class="hint">${s.h==='mc'?'Install the Linggango modpack, then go to Multiplayer, Add Server and paste the address.':s.h==='ut'?'Paste this direct connect code, or search the server list for <b>Shenanigans Inc [US] Unturned Vanilla+</b>.':'Console: connect '+esc(s.a)}</p>
+    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.mods?`<a class="mods" href="${esc(s.mods)}">${esc(s.ml)}</a>`:''}`
     :`<p class="hint">Under construction. Address coming soon; watch the Discord.</p>`}
   </article>`).join('');
 
