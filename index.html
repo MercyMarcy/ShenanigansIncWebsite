@@ -253,6 +253,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
   <img src="fatcat.jpg" alt="A tortoiseshell cat with yellow-green eyes sitting on a cat tree" width="720" height="696">
   <div class="bar"><h3>The Fatcat</h3><button type="button">Close</button></div>
 </dialog>
+<style>
+#shrimpFx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none}
+#shrimpFx[hidden]{display:none}
+#shrimpFx>*{grid-area:1/1}
+#shrimpFx img{width:180px;height:180px;animation:sIn .3s ease-out both,sShake .09s linear .3s infinite}
+#shrimpFx .p{width:22px;height:22px;border-radius:50%;opacity:0;background:var(--c)}
+#shrimpFx .flash{width:100vmax;height:100vmax;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0,#ffd400 18%,#ff6a00 32%,transparent 55%)}
+#shrimpFx.boom img{animation:sBoom .3s ease-in forwards}
+#shrimpFx.boom .p{animation:pFly .8s cubic-bezier(.2,.7,.3,1) forwards}
+#shrimpFx.boom .flash{animation:flash .6s ease-out forwards}
+@keyframes sIn{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1)}}
+@keyframes sShake{0%{transform:translate(-4px,2px) rotate(-4deg)}50%{transform:translate(4px,-2px) rotate(4deg)}100%{transform:translate(-4px,2px) rotate(-4deg)}}
+@keyframes sBoom{to{transform:scale(2.4);opacity:0;filter:brightness(3)}}
+@keyframes pFly{0%{opacity:1;transform:translate(0,0) scale(1.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes flash{0%{opacity:0;transform:scale(.1)}25%{opacity:1}100%{opacity:0;transform:scale(1)}}
+</style>
+<div id="shrimpFx" hidden aria-hidden="true"><b class="flash"></b><img src="shrimp.png" alt="" width="160" height="160"></div>
+<audio id="shrimpSnd" src="sentrybuster.mp3" preload="auto"></audio>
 <dialog id="egg7" class="egg" aria-label="Secret: Dale">
   <img src="dale.png" alt="A droopy green cartoon lizard creature with one big eye" width="590" height="581">
   <audio src="dramatic.mp3" preload="none"></audio>
@@ -303,7 +321,7 @@ document.getElementById('srvList').addEventListener('click',async e=>{
 const staff=[
   {t:'Owners',r:'Owner',n:['Sigara','Ash/Marcy'],big:1},
   {t:'Head Dev, TF2 Classified CW',r:'Head Developer',n:['Saturn']},
-  {t:'Devs, TF2 Classified CW',r:'Developer',n:['Lime Girl','Clover Incorporated (Silverparasolgames)','okcheesestick','The Fatcat']},
+  {t:'Devs, TF2 Classified CW',r:'Developer',n:['Lime Girl','Clover Incorporated','okcheesestick','The Fatcat']},
   {t:'Staff Manager',r:'Staff Manager',n:['HolidayReindeer1225']},
   {t:'Head Administrator',r:'Head Admin',n:['Hateway']},
   {t:'Senior Administrators',r:'Senior Admin',n:['Indie','Lampkiller','Konuro Silver']},
@@ -382,6 +400,14 @@ tapper(document.querySelector('.hero h1 span'),'egg2');
 tapper(document.querySelector('#rules h2'),'egg4');
 document.getElementById('yuriNext').addEventListener('click',pickYuri);
 tapper(document.querySelector('#staff h2'),'egg6');
+const fx=document.getElementById('shrimpFx'),snd=document.getElementById('shrimpSnd');
+fx.insertAdjacentHTML('beforeend',Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,r=140+Math.random()*160;return `<i class="p" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--c:${['#ff6a00','#ffd400','#ff2e88','#fff'][i%4]}"></i>`}).join(''));
+let shrimpOn=false;
+const shrimp=()=>{if(shrimpOn)return;shrimpOn=true;fx.classList.remove('boom');fx.hidden=false;
+  let done=false;const boom=()=>{if(done)return;done=true;fx.classList.add('boom');setTimeout(()=>{fx.hidden=true;fx.classList.remove('boom');shrimpOn=false},850)};
+  try{snd.currentTime=0;snd.play().catch(()=>{})}catch(e){}
+  setTimeout(boom,1500)};
+const cl=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='Clover Incorporated');if(cl)cl.addEventListener('click',shrimp);
 for(const [n,id] of [['Dale','egg7'],['Konuro Silver','egg8']]){const el=[...document.querySelectorAll('.badge b')].find(b=>b.textContent===n);if(el)el.addEventListener('click',()=>openEgg(id))}
 const fc=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='The Fatcat');if(fc)tapper(fc,'egg5');
 }
