@@ -226,7 +226,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .egg img{display:block;width:100%;height:auto;border-bottom:4px solid #111}
 .egg .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
 .egg h3{font-size:32px;color:#7a3fd1}
-#egg2,#egg3,#egg4{max-width:min(640px,94vw)}
+#egg2,#egg3,#egg4,#egg6{max-width:min(640px,94vw)}
+#egg6 img{max-height:72vh;width:100%;object-fit:contain;background:#fff}
+.egg .bar div{display:flex;gap:8px}
 .egg video{display:block;width:100%;height:auto;background:#000;border-bottom:4px solid #111}
 #egg2 h3{font-size:clamp(18px,3.4vw,24px)}
 .egg button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:#111;color:#fff;border:0;border-radius:10px;cursor:pointer}
@@ -246,6 +248,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 <dialog id="egg4" class="egg" aria-label="Secret: French fry">
   <video src="frenchfry.mp4" width="854" height="480" controls playsinline preload="none"></video>
   <div class="bar"><h3>French fry.</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg5" class="egg" aria-label="Secret: The Fatcat">
+  <img src="fatcat.jpg" alt="A tortoiseshell cat with yellow-green eyes sitting on a cat tree" width="720" height="696">
+  <div class="bar"><h3>The Fatcat</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg6" class="egg" aria-label="Secret: Yuri">
+  <img id="yuriImg" src="" alt="Yuri fan art">
+  <div class="bar"><h3>Yuri</h3><div><button type="button" id="yuriNext">Another</button><button type="button">Close</button></div></div>
 </dialog>
 
 <script>
@@ -349,14 +359,20 @@ document.getElementById('path').innerHTML=path.map(p=>`<li><span>${esc(p)}</span
 
 const ladder=[['Warning',22,'#fff36b'],['Mute',40,'#ffd400'],['Kick',58,'#ff9a3c'],['Temp ban',78,'#ff2e88'],['Perm ban',100,'#e0112b']];
 document.getElementById('ladder').innerHTML=ladder.map(([n,h,c])=>`<div><i style="height:${h*1.7}px;background:${c}"></i><span>${esc(n)}</span></div>`).join('');
-const openEgg=id=>{const d=document.getElementById(id);if(d.open||document.querySelector('.egg[open]'))return;try{d.showModal()}catch(e){d.setAttribute('open','')}const v=d.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}};
-for(const d of document.querySelectorAll('.egg')){d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{const v=d.querySelector('video');if(v)v.pause()})}
+const yuri=[['yuri1.jpg',702,900],['yuri2.jpg',773,900],['yuri3.jpg',610,900],['yuri4.jpg',674,900],['yuri5.jpg',637,900],['yuri6.jpg',900,634]];
+let yLast=-1;
+const pickYuri=()=>{let i;do{i=Math.floor(Math.random()*yuri.length)}while(i===yLast&&yuri.length>1);yLast=i;const im=document.getElementById('yuriImg');im.width=yuri[i][1];im.height=yuri[i][2];im.src=yuri[i][0]};
+const openEgg=id=>{if(id==='egg6')pickYuri();const d=document.getElementById(id);if(d.open||document.querySelector('.egg[open]'))return;try{d.showModal()}catch(e){d.setAttribute('open','')}const v=d.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}};
+for(const d of document.querySelectorAll('.egg')){d.querySelector('button:last-of-type').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{const v=d.querySelector('video');if(v)v.pause()})}
 let typed='';
-document.addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-18);if(typed.endsWith('bucket')){typed='';openEgg('egg3')}else if(typed.endsWith('french fry')||typed.endsWith('frenchfry')){typed='';openEgg('egg4')}else if(typed.endsWith('alice'))openEgg('egg');else if(typed.endsWith('estrogen'))openEgg('egg2')});
+document.addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-20);if(typed.endsWith('yuri')){typed='';openEgg('egg6')}else if(typed.endsWith('cat')){typed='';openEgg('egg5')}else if(typed.endsWith('bucket')){typed='';openEgg('egg3')}else if(typed.endsWith('french fry')||typed.endsWith('frenchfry')){typed='';openEgg('egg4')}else if(typed.endsWith('alice'))openEgg('egg');else if(typed.endsWith('estrogen'))openEgg('egg2')});
 const tapper=(el,id)=>{let n=0,t;el.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;openEgg(id)}})};
 tapper(document.querySelector('.logo img'),'egg');
 tapper(document.querySelector('.hero h1 span'),'egg2');
 tapper(document.querySelector('#rules h2'),'egg4');
+document.getElementById('yuriNext').addEventListener('click',pickYuri);
+tapper(document.querySelector('#staff h2'),'egg6');
+const fc=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='The Fatcat');if(fc)tapper(fc,'egg5');
 }
 </script>
 </body>
