@@ -253,6 +253,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
   <img src="fatcat.jpg" alt="A tortoiseshell cat with yellow-green eyes sitting on a cat tree" width="720" height="696">
   <div class="bar"><h3>The Fatcat</h3><button type="button">Close</button></div>
 </dialog>
+<dialog id="egg7" class="egg" aria-label="Secret: Dale">
+  <img src="dale.png" alt="A droopy green cartoon lizard creature with one big eye" width="590" height="581">
+  <audio src="dramatic.mp3" preload="none"></audio>
+  <div class="bar"><h3>Dale</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg8" class="egg" aria-label="Secret: Konuro Silver">
+  <img src="konuro.jpg" alt="A sketched white cartoon creature riding a toy Batmobile, with Spider-Man theme lyrics scribbled beside it" width="720" height="720">
+  <audio src="awoooo.mp3" preload="none"></audio>
+  <div class="bar"><h3>Konuro Silver</h3><button type="button">Close</button></div>
+</dialog>
 <dialog id="egg6" class="egg" aria-label="Secret: Yuri">
   <img id="yuriImg" src="" alt="Yuri fan art">
   <div class="bar"><h3>Yuri</h3><div><button type="button" id="yuriNext">Another</button><button type="button">Close</button></div></div>
@@ -362,8 +372,8 @@ document.getElementById('ladder').innerHTML=ladder.map(([n,h,c])=>`<div><i style
 const yuri=[['yuri1.jpg',702,900],['yuri2.jpg',773,900],['yuri3.jpg',610,900],['yuri4.jpg',674,900],['yuri5.jpg',637,900],['yuri6.jpg',900,634]];
 let yLast=-1;
 const pickYuri=()=>{let i;do{i=Math.floor(Math.random()*yuri.length)}while(i===yLast&&yuri.length>1);yLast=i;const im=document.getElementById('yuriImg');im.width=yuri[i][1];im.height=yuri[i][2];im.src=yuri[i][0]};
-const openEgg=id=>{if(id==='egg6')pickYuri();const d=document.getElementById(id);if(d.open||document.querySelector('.egg[open]'))return;try{d.showModal()}catch(e){d.setAttribute('open','')}const v=d.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}};
-for(const d of document.querySelectorAll('.egg')){d.querySelector('button:last-of-type').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{const v=d.querySelector('video');if(v)v.pause()})}
+const openEgg=id=>{if(id==='egg6')pickYuri();const d=document.getElementById(id);if(d.open||document.querySelector('.egg[open]'))return;try{d.showModal()}catch(e){d.setAttribute('open','')}d.querySelector('button:last-of-type').focus();const v=d.querySelector('video,audio');if(v){v.currentTime=0;v.play().catch(()=>{})}};
+for(const d of document.querySelectorAll('.egg')){d.querySelector('button:last-of-type').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{const v=d.querySelector('video,audio');if(v)v.pause()})}
 let typed='';
 document.addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-20);if(typed.endsWith('yuri')){typed='';openEgg('egg6')}else if(typed.endsWith('cat')){typed='';openEgg('egg5')}else if(typed.endsWith('bucket')){typed='';openEgg('egg3')}else if(typed.endsWith('french fry')||typed.endsWith('frenchfry')){typed='';openEgg('egg4')}else if(typed.endsWith('alice'))openEgg('egg');else if(typed.endsWith('estrogen'))openEgg('egg2')});
 const tapper=(el,id)=>{let n=0,t;el.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;openEgg(id)}})};
@@ -372,6 +382,7 @@ tapper(document.querySelector('.hero h1 span'),'egg2');
 tapper(document.querySelector('#rules h2'),'egg4');
 document.getElementById('yuriNext').addEventListener('click',pickYuri);
 tapper(document.querySelector('#staff h2'),'egg6');
+for(const [n,id] of [['Dale','egg7'],['Konuro Silver','egg8']]){const el=[...document.querySelectorAll('.badge b')].find(b=>b.textContent===n);if(el)el.addEventListener('click',()=>openEgg(id))}
 const fc=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='The Fatcat');if(fc)tapper(fc,'egg5');
 }
 </script>
