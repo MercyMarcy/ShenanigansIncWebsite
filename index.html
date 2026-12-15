@@ -221,16 +221,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 </footer>
 
 <style>
-#egg{border:4px solid #111;border-radius:22px;padding:0;max-width:min(420px,92vw);background:#f7c6ec;box-shadow:10px 10px 0 #111;color:#111}
-#egg::backdrop{background:rgba(20,8,30,.7)}
-#egg img{display:block;width:100%;height:auto;border-bottom:4px solid #111}
-#egg .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
-#egg h3{font-size:32px;color:#7a3fd1}
-#egg button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:#111;color:#fff;border:0;border-radius:10px;cursor:pointer}
+.egg{border:4px solid #111;border-radius:22px;padding:0;max-width:min(420px,92vw);background:#f7c6ec;box-shadow:10px 10px 0 #111;color:#111}
+.egg::backdrop{background:rgba(20,8,30,.7)}
+.egg img{display:block;width:100%;height:auto;border-bottom:4px solid #111}
+.egg .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.egg h3{font-size:32px;color:#7a3fd1}
+#egg2,#egg3,#egg4{max-width:min(640px,94vw)}
+.egg video{display:block;width:100%;height:auto;background:#000;border-bottom:4px solid #111}
+#egg2 h3{font-size:clamp(18px,3.4vw,24px)}
+.egg button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:#111;color:#fff;border:0;border-radius:10px;cursor:pointer}
 </style>
-<dialog id="egg" aria-label="Secret: Alice">
+<dialog id="egg" class="egg" aria-label="Secret: Alice">
   <img src="alice.jpg" alt="Alice, a purple bunny girl with long dark hair, a red bow and a striped sweater" width="720" height="788">
-  <div class="bar"><h3>Alice</h3><button type="button" id="eggClose">Close</button></div>
+  <div class="bar"><h3>Alice</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg2" class="egg" aria-label="Secret: Estrogen">
+  <img src="estrogen.jpg" alt="Cartoon of two people in 90s anime style with the subtitle Wow, Estrogen sure is amazing!" width="960" height="720">
+  <div class="bar"><h3>Wow, Estrogen sure is amazing!</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg3" class="egg" aria-label="Secret: Bucket">
+  <video src="bucket.mp4" width="854" height="480" controls playsinline preload="none"></video>
+  <div class="bar"><h3>Bucket.</h3><button type="button">Close</button></div>
+</dialog>
+<dialog id="egg4" class="egg" aria-label="Secret: French fry">
+  <video src="frenchfry.mp4" width="854" height="480" controls playsinline preload="none"></video>
+  <div class="bar"><h3>French fry.</h3><button type="button">Close</button></div>
 </dialog>
 
 <script>
@@ -254,8 +269,11 @@ document.getElementById('srvList').innerHTML=servers.map((s,i)=>`
     :`<p class="hint">Under construction. Address coming soon; watch the Discord.</p>`}
   </article>`).join('');
 
+let cpN=0,cpLast=null,cpT;
 document.getElementById('srvList').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-i]');if(!b)return;
+  if(b.dataset.i===cpLast){cpN++}else{cpLast=b.dataset.i;cpN=1}clearTimeout(cpT);cpT=setTimeout(()=>{cpN=0;cpLast=null},1500);
+  if(cpN>=3){cpN=0;cpLast=null;openEgg('egg3')}
   const a=servers[b.dataset.i].a;
   try{await navigator.clipboard.writeText(a);b.textContent='Copied!'}
   catch(err){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Press Ctrl+C'}
@@ -331,14 +349,14 @@ document.getElementById('path').innerHTML=path.map(p=>`<li><span>${esc(p)}</span
 
 const ladder=[['Warning',22,'#fff36b'],['Mute',40,'#ffd400'],['Kick',58,'#ff9a3c'],['Temp ban',78,'#ff2e88'],['Perm ban',100,'#e0112b']];
 document.getElementById('ladder').innerHTML=ladder.map(([n,h,c])=>`<div><i style="height:${h*1.7}px;background:${c}"></i><span>${esc(n)}</span></div>`).join('');
-const egg=document.getElementById('egg');
-const openEgg=()=>{if(egg.open)return;try{egg.showModal()}catch(e){egg.setAttribute('open','')}};
-document.getElementById('eggClose').addEventListener('click',()=>egg.close());
-egg.addEventListener('click',e=>{if(e.target===egg)egg.close()});
+const openEgg=id=>{const d=document.getElementById(id);if(d.open||document.querySelector('.egg[open]'))return;try{d.showModal()}catch(e){d.setAttribute('open','')}const v=d.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}};
+for(const d of document.querySelectorAll('.egg')){d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{const v=d.querySelector('video');if(v)v.pause()})}
 let typed='';
-document.addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-5);if(typed==='alice')openEgg()});
-let taps=0,tapT;
-document.querySelector('.logo img').addEventListener('click',()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openEgg()}});
+document.addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-18);if(typed.endsWith('bucket')){typed='';openEgg('egg3')}else if(typed.endsWith('french fry')||typed.endsWith('frenchfry')){typed='';openEgg('egg4')}else if(typed.endsWith('alice'))openEgg('egg');else if(typed.endsWith('estrogen'))openEgg('egg2')});
+const tapper=(el,id)=>{let n=0,t;el.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;openEgg(id)}})};
+tapper(document.querySelector('.logo img'),'egg');
+tapper(document.querySelector('.hero h1 span'),'egg2');
+tapper(document.querySelector('#rules h2'),'egg4');
 }
 </script>
 </body>
