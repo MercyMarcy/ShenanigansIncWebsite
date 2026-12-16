@@ -97,6 +97,10 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .addr button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer}
 .hint{font-size:14px;opacity:.8;margin:0}
 .soon{border-style:dashed;box-shadow:none}
+.live{margin:0;font-weight:700;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.live small{flex-basis:100%;font-weight:500;font-size:14px;opacity:.8}
+.dot{width:12px;height:12px;border-radius:50%;background:#1db954;border:2px solid var(--line);flex:none}
+.dot.off{background:#9a9a9a}
 .fast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px;background:#ff9a3c;color:#111;border:3px solid var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--shadow);padding:20px 24px}
 .fast b{font:22px/1.1 Bungee,sans-serif}
 .fast p{margin:6px 0 0;max-width:56ch}
@@ -345,10 +349,32 @@ document.getElementById('srvList').innerHTML=servers.map((s,i)=>`
   <article class="srv${s.a?'':' soon'}">
     <span class="tag" style="background:${s.c}">${esc(s.g)}</span>${s.w?'<span class="wacky">Wacky maps!</span>':''}
     <h3>${esc(s.n)}</h3>
+    <p class="live" data-i="${i}" hidden></p>
     ${s.a?`<p class="hint">${s.h==='mc'?'Install the Linggango modpack, then go to Multiplayer, Add Server and paste the address.':s.h==='ut'?'Paste this direct connect code, or search the server list for <b>Shenanigans Inc [US] Unturned Vanilla+</b>.':'Console: connect '+esc(s.a)}</p>
     <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.mods?`<a class="mods" href="${esc(s.mods)}">${esc(s.ml)}</a>`:''}`
     :`<p class="hint">Under construction. Address coming soon; watch the Discord.</p>`}
   </article>`).join('');
+
+// Live player counts. Paste the status Worker's URL between the quotes once it's set up.
+const STATUS_URL='https://sinc-status.amberlbsn.workers.dev/';
+const liveKey=s=>s.h==='ut'?'unturned':s.a;
+const liveSet=(i,html)=>{const el=document.querySelector(`.live[data-i="${i}"]`);if(el){el.innerHTML=html;el.hidden=!html}};
+const mcFrom=j=>j&&j.online?{players:j.players?.online??0,max:j.players?.max??0,names:(j.players?.list||[]).map(p=>p.name).filter(n=>n&&!/^anonymous player$/i.test(n))}:{offline:true};
+const liveRender=d=>servers.forEach((s,i)=>{
+  const v=d.servers[liveKey(s)];
+  if(v===undefined)return liveSet(i,'');
+  if(!v||v.offline)return liveSet(i,'<span class="dot off"></span>Offline right now');
+  const names=(v.names||[]).slice(0,12);
+  liveSet(i,`<span class="dot"></span><b>${v.players} / ${v.max}</b> playing${names.length?`<small>${names.map(esc).join(', ')}${v.names.length>12?' and more':''}</small>`:''}`);
+});
+const liveLoad=async()=>{
+  let d=null;
+  if(STATUS_URL){try{const r=await fetch(STATUS_URL,{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}}
+  if(!d)d={steam:false,servers:{}};
+  if(!d.servers['sinc.kinetic.host']){try{const r=await fetch('https://api.mcsrvstat.us/3/sinc.kinetic.host');if(r.ok)d.servers['sinc.kinetic.host']=mcFrom(await r.json())}catch(e){}}
+  liveRender(d);
+};
+liveLoad();setInterval(()=>{if(!document.hidden)liveLoad()},60000);
 
 let cpN=0,cpLast=null,cpT;
 document.getElementById('srvList').addEventListener('click',async e=>{
