@@ -118,7 +118,7 @@ const SC={Primary:'#ff9a3c',Secondary:'#3ad1ff',Melee:'#7cff4f',PDA:'#c9a7ff',Sa
 const needOf=w=>{const s=w.st.find(x=>/^requires .* to be equipped$/i.test(x));return s?s.replace(/^requires\s+/i,'').replace(/\s+to be equipped$/i,''):''};
 const wq=document.getElementById('wq'),wg=document.getElementById('wgrid'),wc=document.getElementById('wcount'),wm=document.getElementById('wmore');
 const chip=(v,label,on,n)=>`<button type="button" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}${n!=null?`<small>${n}</small>`:''}</button>`;
-const match=w=>{if(W.custom&&w.k)return false;if(W.sets&&!needOf(w))return false;if(!W.q)return true;return (w.n+' '+w.t+' '+w.st.join(' ')+' '+w.cr.join(' ')+' '+w.c).toLowerCase().includes(W.q)};
+const match=w=>{if(W.custom&&w.k)return false;if(W.sets&&!needOf(w))return false;if(!W.q)return true;const h=(w.n+' '+w.t+' '+w.st.join(' ')+' '+w.cr.join(' ')+' '+w.c).toLowerCase();if(h.includes(W.q))return true;const qn=W.q.replace(/[^a-z0-9]/g,'');return qn.length>1&&h.replace(/[^a-z0-9]/g,'').includes(qn)};
 const wRender=()=>{
   const base=W.all.filter(match);
   const inCls=W.cls==='All'?base:base.filter(w=>w.c===W.cls);
