@@ -49,6 +49,7 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <li><a href="#weapons">Weapons</a></li>
       <li><a href="#staff">Staff</a></li>
       <li><a href="#rules">Rules</a></li>
+      <li><a href="#credits">Credits</a></li>
     </ul>
     <a class="btn" href="https://discord.gg/sinc">Join Discord</a>
   </div>
@@ -97,6 +98,9 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 .addr button{min-height:44px;padding:0 16px;font:700 15px Rubik,sans-serif;background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer}
 .hint{font-size:14px;opacity:.8;margin:0}
 .soon{border-style:dashed;box-shadow:none}
+.join{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+.join .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.join .alt{font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .live{margin:0;font-weight:700;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 .live small{flex-basis:100%;font-weight:500;font-size:14px;opacity:.8}
 .dot{width:12px;height:12px;border-radius:50%;background:#1db954;border:2px solid var(--line);flex:none}
@@ -111,7 +115,7 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 <section class="sec" id="servers">
   <div class="wrap">
     <h2>Our servers</h2>
-    <p class="lede">Hit Copy, then paste the address into your game. For TF2 Classified and Garry's Mod, open the console and type <code>connect</code> followed by the address.</p>
+    <p class="lede">Hit <b>Join now</b> to launch the game straight into a server through Steam. You can also copy the address and paste it into your game; for TF2 Classified and Garry's Mod, open the console and type <code>connect</code> followed by the address.</p>
     <div class="fast">
       <div><b>Playing TF2 Classified?</b><p>Download our custom assets ahead of time so you load into the server faster, without waiting on downloads.</p></div>
       <a class="btn" href="https://github.com/CloverCorp/ShenanigansInc-assets">Get the assets</a>
@@ -246,6 +250,34 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 </section>
 
 <style>
+#credits{background:#3ad1ff;color:#111}
+#credits .lede{color:#111}
+.top{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-top:32px}
+.top div{background:#fff;border:3px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:14px 16px}
+.top b{display:block;font:800 19px/1.2 Rubik,sans-serif;overflow-wrap:anywhere}
+.top span{display:block;font:24px/1.1 Bungee,sans-serif;color:#ff2e88;margin-top:6px}
+.top small{display:block;font-size:13px;margin-top:4px;opacity:.75}
+.cgroup{margin-top:40px}
+.cgroup h3{font-size:clamp(20px,3vw,26px)}
+.cgroup h3 small{font:500 15px Rubik,sans-serif;margin-left:8px}
+.names{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.names li{background:#fff;border:2px solid #111;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.names li i{font-style:normal;font-weight:700;color:#c2185b;margin-left:6px}
+.cnote{font-size:14px;margin-top:32px}
+.cmore{margin-top:16px;min-height:44px;padding:8px 18px;font-size:16px}
+</style>
+<section class="sec" id="credits">
+  <div class="wrap">
+    <h2>Credits</h2>
+    <p class="lede">Our custom weapons are made by a lot of people. Here's everyone credited in the Shenanigans Inc item database, with how many weapons each person worked on.</p>
+    <div class="top" id="ctop"></div>
+    <div id="cgroups"></div>
+    <div class="cgroup"><h3>Also built with work from</h3><ul class="names" id="csrc"></ul></div>
+    <p class="cnote">Names are listed as they're written in the item database.</p>
+  </div>
+</section>
+
+<style>
 .cta{background:#111;color:#ffd400;padding:clamp(56px,9vw,100px) 0;text-align:center}
 .cta h2{font-size:clamp(34px,7vw,64px)}
 .cta p{color:#fff;font-size:19px;margin:16px auto 30px;max-width:46ch}
@@ -338,10 +370,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const servers=[
-  {g:'TF2 Classified',n:'Custom Weapons #1',a:'208.99.4.24:27015',c:'#ff9a3c',h:'connect'},
-  {g:'TF2 Classified',n:'Custom Weapons #2',a:'208.99.4.24:27016',c:'#ff9a3c',h:'connect'},
-  {g:'TF2 Classified',n:'Custom Weapons #3',a:'208.99.4.24:27017',c:'#ff9a3c',h:'connect',w:1},
-  {g:"Garry's Mod",n:'Gmod Server',a:'208.99.4.24:29015',c:'#3ad1ff',h:'connect',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3850842994',ml:'Missing content? Get the Workshop collection'},
+  {g:'TF2 Classified',n:'Custom Weapons #1',a:'208.99.4.24:27015',c:'#ff9a3c',h:'connect',app:3545060},
+  {g:'TF2 Classified',n:'Custom Weapons #2',a:'208.99.4.24:27016',c:'#ff9a3c',h:'connect',app:3545060},
+  {g:'TF2 Classified',n:'Custom Weapons #3',a:'208.99.4.24:27017',c:'#ff9a3c',h:'connect',app:3545060,w:1},
+  {g:"Garry's Mod",n:'Gmod Server',a:'208.99.4.24:29015',c:'#3ad1ff',h:'connect',app:4000,mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3850842994',ml:'Missing content? Get the Workshop collection'},
   {g:'Minecraft',n:'Modded Minecraft',a:'sinc.kinetic.host',c:'#7cff4f',h:'mc',mods:'https://www.curseforge.com/minecraft/modpacks/linggango',ml:'Get the Linggango modpack on CurseForge'},
   {g:'Unturned',n:'Unturned Vanilla+',a:'85568392937160453',c:'#c9a7ff',h:'ut',mods:'https://steamcommunity.com/sharedfiles/filedetails/?id=3855277122',ml:'Missing mods? Get the Workshop collection'}
 ];
@@ -351,7 +383,7 @@ document.getElementById('srvList').innerHTML=servers.map((s,i)=>`
     <h3>${esc(s.n)}</h3>
     <p class="live" data-i="${i}" hidden></p>
     ${s.a?`<p class="hint">${s.h==='mc'?'Install the Linggango modpack, then go to Multiplayer, Add Server and paste the address.':s.h==='ut'?'Paste this direct connect code, or search the server list for <b>Shenanigans Inc [US] Unturned Vanilla+</b>.':'Console: connect '+esc(s.a)}</p>
-    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.mods?`<a class="mods" href="${esc(s.mods)}">${esc(s.ml)}</a>`:''}`
+    <div class="addr"><code>${esc(s.a)}</code><button type="button" data-i="${i}" aria-label="Copy address for ${esc(s.n)}">Copy</button></div>${s.app?`<div class="join"><a class="btn" href="steam://connect/${esc(s.a)}">Join now</a><a class="alt" href="steam://run/${s.app}//+connect%20${esc(s.a)}/">Game didn't open? Launch and join</a></div>`:''}${s.mods?`<a class="mods" href="${esc(s.mods)}">${esc(s.ml)}</a>`:''}`
     :`<p class="hint">Under construction. Address coming soon; watch the Discord.</p>`}
   </article>`).join('');
 
@@ -513,6 +545,13 @@ document.getElementById('wopt').addEventListener('click',e=>{const b=e.target.cl
 let wt;wq.addEventListener('input',()=>{clearTimeout(wt);wt=setTimeout(()=>{W.q=wq.value.trim().toLowerCase();W.shown=30;wRender()},150)});
 wm.addEventListener('click',()=>{W.shown+=30;wRender()});
 fetch('weapons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{W.all=d;wRender()}).catch(()=>{wc.textContent='Couldn’t load the weapon list. Try refreshing the page.'});
+
+const CR={"cats":["Weapon design","Scripting and fixes","Models and art","Animations","Sounds and voice","Other help"],"people":[["Sigara",136,[[0,136]]],["Lime Girl",74,[[0,67],[1,1],[2,9]]],["IAmTheOneWhoStoleYourClock",56,[[1,56]]],["Haau",27,[[2,27]]],["Colrot",26,[[0,8],[2,16],[3,2]]],["Saturn",24,[[0,24]]],["CloverCorp",23,[[0,23]]],["Raptor Dan",19,[[2,1],[3,18]]],["TheFatcat",17,[[0,5],[1,14]]],["Kibbleknight",14,[[2,14]]],["Quinnz",12,[[0,12]]],["Kylul",11,[[3,11]]],["Nonhuman",10,[[2,10]]],["Svdl",8,[[2,8]]],["Benh",7,[[2,7]]],["Reddoh",7,[[0,7]]],["Coldchou Zhao",6,[[3,6]]],["Wendylol",6,[[2,6]]],["ChoEv",5,[[2,5]]],["Gadget",5,[[2,5]]],["CoBalt",4,[[2,4]]],["Ducksink",4,[[2,3],[5,1]]],["Marcy",4,[[0,4]]],["NeoDement",4,[[2,4]]],["RedElite",4,[[0,4]]],["SilentFox3",4,[[2,2],[3,1],[5,1]]],["Spike Nitros",4,[[2,4]]],["Blaholtzen",3,[[2,3]]],["ChickenMan",3,[[2,3]]],["Colteh",3,[[2,3]]],["Hau",3,[[2,3]]],["jugheadbomb",3,[[1,3]]],["lolripk",3,[[2,3]]],["Neodos",3,[[2,3]]],["OverPovered",3,[[2,3]]],["Papyesh",3,[[2,3]]],["Psyke",3,[[2,3]]],["Rozzy85",3,[[2,3]]],["Segab",3,[[2,3]]],["Sims_doc",3,[[2,3]]],["Sparkwire",3,[[2,2],[3,1]]],["Aftroid",2,[[2,2]]],["AltradNade",2,[[2,2]]],["Astute",2,[[2,2]]],["Barno",2,[[2,2]]],["Circle Pipe",2,[[2,2]]],["Clover",2,[[0,1],[2,1]]],["Constructor",2,[[2,2]]],["Elbagast",2,[[2,2]]],["Extra Ram",2,[[2,2]]],["FiveEyes",2,[[2,2]]],["Frying Dutchman",2,[[2,2]]],["GarlikBread",2,[[3,2]]],["Greg",2,[[2,2]]],["HellJumper",2,[[2,2]]],["Ivan",2,[[2,2]]],["Lerd",2,[[2,2]]],["Mr.PurplePigeon",2,[[3,2]]],["N-Cognito",2,[[2,1],[3,1]]],["NonchalantRaptor",2,[[2,1],[3,1]]],["NotTakenUsername",2,[[2,1],[4,1]]],["Nrek",2,[[2,2]]],["Panacek",2,[[0,2]]],["Paysus",2,[[3,2]]],["Quinjda",2,[[2,2]]],["Quinnjda",2,[[2,2]]],["Reagy",2,[[0,2]]],["Stev the Perfidious Synod",2,[[2,2]]],["The Ronin",2,[[2,2]]],["Voxel_Sigma",2,[[2,2]]],["Wizardofoz",2,[[2,2]]],["#trigger_hurt",1,[[2,1]]],["[VADN] Sputnik",1,[[2,1]]],["A Paint Bucket Named Huey",1,[[2,1]]],["abyss",1,[[2,1]]],["Air Conditioner",1,[[0,1]]],["Alaxe",1,[[2,1]]],["AlreadyADemon",1,[[2,1]]],["An Aggressive Napkin",1,[[2,1]]],["Arctic0ne",1,[[2,1]]],["Ayesdef",1,[[2,1]]],["Azl...",1,[[2,1]]],["Batandy",1,[[2,1]]],["BE NICE 2 ME",1,[[2,1]]],["Big Bob",1,[[2,1]]],["Blight",1,[[2,1]]],["BONEMAN",1,[[2,1]]],["Boomsta",1,[[2,1]]],["Camora",1,[[5,1]]],["Catmilk",1,[[2,1]]],["Chef Excellence",1,[[2,1]]],["ChoeEv",1,[[2,1]]],["ColonelBD",1,[[2,1]]],["Contrails",1,[[2,1]]],["Coolchou Zhao",1,[[2,1]]],["CoreVixen",1,[[2,1]]],["Dale",1,[[4,1]]],["Danielawesomo",1,[[2,1]]],["DannyBoi151",1,[[3,1]]],["Dejected Angel",1,[[2,1]]],["Devieus",1,[[2,1]]],["Dim",1,[[2,1]]],["Dio",1,[[4,1]]],["Donut the Vikingchap",1,[[2,1]]],["DRAG2812",1,[[2,1]]],["EmAr",1,[[2,1]]],["Ertz",1,[[2,1]]],["Ertz10",1,[[2,1]]],["Evil_Knevil",1,[[2,1]]],["FissionMetroid101",1,[[2,1]]],["Folkye",1,[[2,1]]],["FranckyFox2468",1,[[2,1]]],["Frump",1,[[2,1]]],["Gangstahwezel",1,[[2,1]]],["GBA_awesomekid",1,[[2,1]]],["Gerre",1,[[2,1]]],["Ghost1655899",1,[[2,1]]],["Ghost2924887",1,[[2,1]]],["GoatKingsworth",1,[[2,1]]],["GoLDeN [Mad Dill]",1,[[2,1]]],["Griefyn",1,[[2,1]]],["Hectates",1,[[2,1]]],["Hector",1,[[0,1]]],["Hex",1,[[3,1]]],["Hotrod McCoolgal",1,[[2,1]]],["Ianto_nia",1,[[2,1]]],["InfectedPotato",1,[[2,1]]],["Ivon",1,[[2,1]]],["JPRAS",1,[[2,1]]],["Jukebox",1,[[2,1]]],["JZeebaHookins FBI",1,[[2,1]]],["Kevin",1,[[5,1]]],["LaBoite",1,[[2,1]]],["LazerSofa",1,[[2,1]]],["Loona",1,[[2,1]]],["Lucky38",1,[[2,1]]],["LuckyGator",1,[[2,1]]],["Mac Ripley",1,[[2,1]]],["Mariodox",1,[[2,1]]],["Matt",1,[[2,1]]],["maxint33",1,[[2,1]]],["Maxxim0",1,[[2,1]]],["Maxxy",1,[[2,1]]],["McGribbles",1,[[2,1]]],["Mikufan234",1,[[1,1]]],["Mnemosynaut",1,[[2,1]]],["Mr. Bunce",1,[[2,1]]],["Mr. Funreal",1,[[2,1]]],["Mr. Gibbly",1,[[2,1]]],["Ms. Azi",1,[[2,1]]],["nanodesu64",1,[[2,1]]],["Napy da wise",1,[[2,1]]],["Neocomical22",1,[[2,1]]],["New...",1,[[2,1]]],["NintendoSnap",1,[[2,1]]],["Nirrti",1,[[2,1]]],["Noors",1,[[2,1]]],["Norman3D",1,[[2,1]]],["NotDracon",1,[[2,1]]],["okcheesestick",1,[[0,1]]],["onrick",1,[[2,1]]],["Orko",1,[[2,1]]],["Panocek",1,[[3,1]]],["Pea the Plant",1,[[2,1]]],["Peeter",1,[[2,1]]],["Phill",1,[[2,1]]],["Pie_Savvy",1,[[2,1]]],["Pixenal",1,[[2,1]]],["Populus",1,[[2,1]]],["Potato.tf",1,[[2,1]]],["Primrose",1,[[2,1]]],["Pseudo",1,[[2,1]]],["Py-Bun",1,[[2,1]]],["QUINNJDQ",1,[[2,1]]],["R E X",1,[[2,1]]],["Rotzloeffel",1,[[2,1]]],["rudolfs",1,[[2,1]]],["SedimentarySocks",1,[[3,1]]],["sedisocks",1,[[2,1]]],["ShamaNamaDD",1,[[2,1]]],["Sharl Legreg",1,[[2,1]]],["Shenanigans Thinktank",1,[[0,1]]],["siggy",1,[[0,1]]],["Silly Girl :3",1,[[0,1]]],["Silvexatious",1,[[0,1]]],["Skaveria",1,[[2,1]]],["Skelton Hotel",1,[[2,1]]],["SleepyMocha",1,[[2,1]]],["Snood 1990",1,[[2,1]]],["Spooky Majora",1,[[2,1]]],["Square",1,[[2,1]]],["Squid Eevee",1,[[2,1]]],["squirrelmoose",1,[[2,1]]],["Stev",1,[[2,1]]],["suodoi",1,[[3,1]]],["Swaggernaut64",1,[[2,1]]],["Swagma Male",1,[[2,1]]],["Sweeny",1,[[2,1]]],["TauVee",1,[[2,1]]],["Texman",1,[[2,1]]],["The Rare Aquatic Pyro",1,[[2,1]]],["TheLazerSofa",1,[[5,1]]],["Thuper Carl",1,[[4,1]]],["TiNith",1,[[2,1]]],["Toliach",1,[[2,1]]],["tree",1,[[2,1]]],["Trollestia",1,[[2,1]]],["Urser",1,[[2,1]]],["usernamecipher",1,[[2,1]]],["Verkister",1,[[2,1]]],["VitreousGlassy",1,[[2,1]]],["Vvis",1,[[1,1]]],["walking plane",1,[[2,1]]],["Weyland",1,[[2,1]]],["When",1,[[2,1]]],["wowza",1,[[2,1]]],["Yrrzy",1,[[2,1]]],["ZoraKirby",1,[[2,1]]]],"sources":["Open Fortress","Renaissance Revival","Pre-Fortress 2","New-Old Weapons Pack"]};
+const CS=['weapon design','scripting','models','animations','sounds','other help'];
+document.getElementById('ctop').innerHTML=CR.people.slice(0,8).map(([n,c,k])=>`<div><b>${esc(n)}</b><span>${c}</span><small>${c===1?'weapon':'weapons'} · ${esc(k.map(([i])=>CS[i]).join(', '))}</small></div>`).join('');
+document.getElementById('cgroups').innerHTML=CR.cats.map((cat,ci)=>{const list=CR.people.map(([n,,k])=>{const e=k.find(([i])=>i===ci);return e?[n,e[1]]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));return list.length?`<div class="cgroup"><h3>${esc(cat)}<small>${list.length} ${list.length===1?'person':'people'}</small></h3><ul class="names">${list.map(([n,c],j)=>`<li${list.length>40&&j>=24?' class="xtra" hidden':''}>${esc(n)}${c>1?`<i>${c}</i>`:''}</li>`).join('')}</ul>${list.length>40?`<button type="button" class="btn ghost cmore" aria-expanded="false" data-n="${list.length-24}">Show ${list.length-24} more</button>`:''}</div>`:''}).join('');
+document.getElementById('cgroups').addEventListener('click',e=>{const b=e.target.closest('.cmore');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.closest('.cgroup').querySelectorAll('.xtra').forEach(li=>li.hidden=!open);b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':`Show ${b.dataset.n} more`;if(!open)b.closest('.cgroup').scrollIntoView({block:'nearest'})});
+document.getElementById('csrc').innerHTML=CR.sources.map(s=>`<li>${esc(s)}</li>`).join('');
 
 }
 </script>
