@@ -121,15 +121,15 @@ const chip=(v,label,on,n)=>`<button type="button" data-v="${esc(v)}" aria-presse
 const match=w=>{if(W.custom&&w.k)return false;if(W.sets&&!needOf(w))return false;if(!W.q)return true;return (w.n+' '+w.t+' '+w.st.join(' ')+' '+w.cr.join(' ')+' '+w.c).toLowerCase().includes(W.q)};
 const wRender=()=>{
   const base=W.all.filter(match);
-  const inCls=W.q||W.cls==='All'?base:base.filter(w=>w.c===W.cls);
-  const cur=W.q?'All':W.cls;document.getElementById('wcls').innerHTML=chip('All','All classes',cur==='All',base.length)+CLS.map(c=>chip(c,c,cur===c,base.filter(w=>w.c===c).length)).join('');
+  const inCls=W.cls==='All'?base:base.filter(w=>w.c===W.cls);
+  const cur=W.cls;document.getElementById('wcls').innerHTML=chip('All','All classes',cur==='All',base.length)+CLS.map(c=>chip(c,c,cur===c,base.filter(w=>w.c===c).length)).join('');
   const slots=SLOTS.filter(s=>inCls.some(w=>w.s===s));
   if(W.slot!=='All'&&!slots.includes(W.slot))W.slot='All';
   document.getElementById('wslot').innerHTML=chip('All','All slots',W.slot==='All')+slots.map(s=>chip(s,s,W.slot===s,inCls.filter(w=>w.s===s).length)).join('');
   document.getElementById('wopt').innerHTML=`<button type="button" data-o="custom" aria-pressed="${W.custom}">Custom weapons only</button><button type="button" data-o="sets" aria-pressed="${W.sets}">Needs other items equipped</button>`;
   let list=inCls;
   if(W.slot!=='All')list=list.filter(w=>w.s===W.slot);
-  wc.textContent=`${list.length} weapon${list.length===1?'':'s'}${W.q?' matching “'+wq.value.trim()+'” in all classes':''}`;
+  wc.textContent=`${list.length} weapon${list.length===1?'':'s'}${W.q?' matching “'+wq.value.trim()+'” in '+(W.cls==='All'?'all classes':W.cls):''}`;
   wg.innerHTML=list.slice(0,W.shown).map(w=>{const nd=needOf(w);return `<article class="wcard">
     <div class="whead"><img src="w/${esc(w.i)}.webp" alt="" width="72" height="72" loading="lazy"><div><h3>${esc(w.n)}</h3><p>${esc(w.t)}</p></div></div>
     <div class="wtags"><span style="background:#ffd400">${esc(w.c)}</span><span style="background:${SC[w.s]}">${esc(w.s)}</span><span style="background:${w.k?'#e6e6e6':'#ff2e88'};${w.k?'':'color:#fff'}">${w.k?'Official':'Custom'}</span></div>
@@ -140,7 +140,7 @@ const wRender=()=>{
   </article>`}).join('');
   const left=Math.max(0,list.length-W.shown);wm.hidden=left===0;wm.textContent=`Show more (${left} left)`;
 };
-document.getElementById('wcls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W.cls=b.dataset.v;W.slot='All';W.shown=30;if(W.q){wq.value='';W.q=''}wRender()});
+document.getElementById('wcls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W.cls=b.dataset.v;W.slot='All';W.shown=30;wRender()});
 document.getElementById('wslot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W.slot=b.dataset.v;W.shown=30;wRender()});
 document.getElementById('wopt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W[b.dataset.o]=!W[b.dataset.o];W.shown=30;wRender()});
 let wt;wq.addEventListener('input',()=>{clearTimeout(wt);wt=setTimeout(()=>{W.q=wq.value.trim().toLowerCase();W.shown=30;wRender()},150)});
