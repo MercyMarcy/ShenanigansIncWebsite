@@ -46,9 +46,9 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
     </a>
     <ul>
       <li><a href="#servers">Servers</a></li>
-      <li><a href="#weapons">Weapons</a></li>
-      <li><a href="#staff">Staff</a></li>
+      <li><a href="weapons.html" target="_blank" rel="noopener">Weapons</a></li>
       <li><a href="#rules">Rules</a></li>
+      <li><a href="#staff">Staff</a></li>
       <li><a href="#credits">Credits</a></li>
     </ul>
     <a class="btn" href="https://discord.gg/sinc">Join Discord</a>
@@ -127,65 +127,16 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
 <style>
 #weapons{background:#141414;color:#fff;border-top-color:#ffd400}
 #weapons .lede{color:#e8e8e8}
-.wctl{display:grid;gap:14px;margin-top:28px}
-.wsearch{width:100%;max-width:520px;min-height:48px;font:16px Rubik,sans-serif;padding:10px 14px;border:3px solid #ffd400;border-radius:12px;background:#fff;color:#111}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:40px;padding:6px 14px;font:700 15px Rubik,sans-serif;border:3px solid #ffd400;border-radius:99px;background:transparent;color:#fff;cursor:pointer}
-.chips button[aria-pressed=true]{background:#ffd400;color:#111}
-.chips button small{font-weight:500;opacity:.75;margin-left:4px}
-.wcount{font-size:15px;color:#ccc;margin:6px 0 0}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;margin-top:22px}
-.wcard{background:var(--card);color:var(--ink);border:3px solid #ffd400;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.whead{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
-.whead img{width:72px;height:72px;object-fit:contain;background:light-dark(#f2f2f2,#1a1508);border-radius:12px}
-.whead h3{font:800 18px/1.2 Rubik,sans-serif;overflow-wrap:anywhere}
-.whead p{margin:2px 0 0;font-size:14px;opacity:.8}
-.wtags{display:flex;flex-wrap:wrap;gap:6px}
-.wtags span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:2px solid var(--line);color:#111}
-.wcard ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:15px;line-height:1.4}
-.wcard li.pos{color:light-dark(#1259b0,#8fc7ff)}.wcard li.neg{color:light-dark(#c62828,#ff7a7a)}
-.wneed{font-size:14px;font-weight:700;background:light-dark(#fff1b8,#3a2f05);border:2px dashed var(--line);border-radius:10px;padding:6px 10px}
-.wq{margin:0;font-style:italic;font-size:15px;white-space:pre-line;opacity:.85}
-.wcr{margin:auto 0 0;font-size:13px;opacity:.7;white-space:pre-line}
-.wmore{margin:28px auto 0;display:flex}
+.wteaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.wteaser .btn{font-size:19px;min-height:56px;padding:12px 26px;border-color:#ffd400;box-shadow:6px 6px 0 #ffd400}
 </style>
 <section class="sec" id="weapons">
-  <div class="wrap">
-    <h2>Custom weapons</h2>
-    <p class="lede">Every weapon on our TF2 Classified custom weapons servers, sorted by class and loadout slot. Some items only work as a set, so they're marked with what else you need equipped. Accurate to version 2.4.1.</p>
-    <div class="wctl">
-      <input class="wsearch" id="wq" type="search" placeholder="Search weapons, stats or creators" aria-label="Search weapons">
-      <div class="chips" id="wcls" aria-label="Class"></div>
-      <div class="chips" id="wslot" aria-label="Slot"></div>
-      <div class="chips" id="wopt"></div>
+  <div class="wrap wteaser">
+    <div>
+      <h2>Custom weapons</h2>
+      <p class="lede">Browse all 484 weapons on our TF2 Classified custom weapons servers, sorted by class and slot, with full stats, quotes and credits.</p>
     </div>
-    <p class="wcount" id="wcount">Loading weapons…</p>
-    <div class="wgrid" id="wgrid"></div>
-    <button type="button" class="btn wmore" id="wmore" hidden>Show more</button>
-  </div>
-</section>
-
-<style>
-#staff{background:var(--pop);color:#fff}
-#staff .lede{color:#fff}
-.tier{margin-top:48px}
-.tier h3{font-size:clamp(20px,3vw,28px);display:inline-block;background:#111;color:#ffd400;padding:6px 14px 8px;border-radius:8px;transform:rotate(-1.5deg)}
-.tier .count{font:500 15px Rubik,sans-serif;margin-left:10px;opacity:.9}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin-top:20px}
-.badge{background:var(--card);color:var(--ink);border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;padding:14px;display:flex;gap:12px;align-items:center;position:relative}
-.badge::before{content:"";position:absolute;top:-10px;left:50%;width:44px;height:14px;margin-left:-22px;background:#111;border-radius:6px}
-.av{flex:none;width:56px;height:56px;border-radius:12px;border:3px solid #111;display:grid;place-items:center;font:22px Bungee,sans-serif;color:#111}
-.badge b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
-.badge small{font-size:13px;opacity:.75}
-.big .badges{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.big .av{width:72px;height:72px;font-size:28px}
-.big .badge b{font-size:21px}
-</style>
-<section class="sec" id="staff">
-  <div class="wrap">
-    <h2>The staff</h2>
-    <p class="lede">Our highly qualified employees. Qualifications not verified.</p>
-    <div id="staffList"></div>
+    <a class="btn" href="weapons.html" target="_blank" rel="noopener">Open the weapon list</a>
   </div>
 </section>
 
@@ -246,6 +197,30 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <div class="ladder" id="ladder"></div>
     </div>
 
+  </div>
+</section>
+
+<style>
+#staff{background:var(--pop);color:#fff}
+#staff .lede{color:#fff}
+.tier{margin-top:48px}
+.tier h3{font-size:clamp(20px,3vw,28px);display:inline-block;background:#111;color:#ffd400;padding:6px 14px 8px;border-radius:8px;transform:rotate(-1.5deg)}
+.tier .count{font:500 15px Rubik,sans-serif;margin-left:10px;opacity:.9}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin-top:20px}
+.badge{background:var(--card);color:var(--ink);border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;padding:14px;display:flex;gap:12px;align-items:center;position:relative}
+.badge::before{content:"";position:absolute;top:-10px;left:50%;width:44px;height:14px;margin-left:-22px;background:#111;border-radius:6px}
+.av{flex:none;width:56px;height:56px;border-radius:12px;border:3px solid #111;display:grid;place-items:center;font:22px Bungee,sans-serif;color:#111}
+.badge b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.badge small{font-size:13px;opacity:.75}
+.big .badges{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.big .av{width:72px;height:72px;font-size:28px}
+.big .badge b{font-size:21px}
+</style>
+<section class="sec" id="staff">
+  <div class="wrap">
+    <h2>The staff</h2>
+    <p class="lede">Our highly qualified employees. Qualifications not verified.</p>
+    <div id="staffList"></div>
   </div>
 </section>
 
@@ -511,41 +486,6 @@ const shrimp=()=>{if(shrimpOn)return;shrimpOn=true;fx.classList.remove('boom');f
 const cl=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='Clover Incorporated');if(cl)cl.addEventListener('click',shrimp);
 for(const [n,id] of [['Dale','egg7'],['Konuro Silver','egg8']]){const el=[...document.querySelectorAll('.badge b')].find(b=>b.textContent===n);if(el)el.addEventListener('click',()=>openEgg(id))}
 const fc=[...document.querySelectorAll('.badge b')].find(b=>b.textContent==='The Fatcat');if(fc)tapper(fc,'egg5');
-const W={all:[],cls:'Scout',slot:'All',q:'',custom:false,sets:false,shown:30};
-const CLS=['Scout','Soldier','Pyro','Demoman','Heavy','Engineer','Medic','Sniper','Spy','Civilian'],SLOTS=['Primary','Secondary','Melee','PDA','Sapper','Watch'];
-const SC={Primary:'#ff9a3c',Secondary:'#3ad1ff',Melee:'#7cff4f',PDA:'#c9a7ff',Sapper:'#c9a7ff',Watch:'#c9a7ff'};
-const needOf=w=>{const s=w.st.find(x=>/^requires .* to be equipped$/i.test(x));return s?s.replace(/^requires\s+/i,'').replace(/\s+to be equipped$/i,''):''};
-const wq=document.getElementById('wq'),wg=document.getElementById('wgrid'),wc=document.getElementById('wcount'),wm=document.getElementById('wmore');
-const chip=(v,label,on,n)=>`<button type="button" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}${n!=null?`<small>${n}</small>`:''}</button>`;
-const match=w=>{if(W.custom&&w.k)return false;if(W.sets&&!needOf(w))return false;if(!W.q)return true;return (w.n+' '+w.t+' '+w.st.join(' ')+' '+w.cr.join(' ')+' '+w.c).toLowerCase().includes(W.q)};
-const wRender=()=>{
-  const base=W.all.filter(match);
-  const inCls=W.q||W.cls==='All'?base:base.filter(w=>w.c===W.cls);
-  const cur=W.q?'All':W.cls;document.getElementById('wcls').innerHTML=chip('All','All classes',cur==='All',base.length)+CLS.map(c=>chip(c,c,cur===c,base.filter(w=>w.c===c).length)).join('');
-  const slots=SLOTS.filter(s=>inCls.some(w=>w.s===s));
-  if(W.slot!=='All'&&!slots.includes(W.slot))W.slot='All';
-  document.getElementById('wslot').innerHTML=chip('All','All slots',W.slot==='All')+slots.map(s=>chip(s,s,W.slot===s,inCls.filter(w=>w.s===s).length)).join('');
-  document.getElementById('wopt').innerHTML=`<button type="button" data-o="custom" aria-pressed="${W.custom}">Custom weapons only</button><button type="button" data-o="sets" aria-pressed="${W.sets}">Needs other items equipped</button>`;
-  let list=inCls;
-  if(W.slot!=='All')list=list.filter(w=>w.s===W.slot);
-  wc.textContent=`${list.length} weapon${list.length===1?'':'s'}${W.q?' matching “'+wq.value.trim()+'” in all classes':''}`;
-  wg.innerHTML=list.slice(0,W.shown).map(w=>{const nd=needOf(w);return `<article class="wcard">
-    <div class="whead"><img src="w/${esc(w.i)}.webp" alt="" width="72" height="72" loading="lazy"><div><h3>${esc(w.n)}</h3><p>${esc(w.t)}</p></div></div>
-    <div class="wtags"><span style="background:#ffd400">${esc(w.c)}</span><span style="background:${SC[w.s]}">${esc(w.s)}</span><span style="background:${w.k?'#e6e6e6':'#ff2e88'};${w.k?'':'color:#fff'}">${w.k?'Official':'Custom'}</span></div>
-    ${nd?`<div class="wneed">Needs equipped: ${esc(nd.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()))}</div>`:''}
-    ${w.st.length?`<ul>${w.st.filter(s=>s!==w.st.find(x=>/^requires .* to be equipped$/i.test(x))).map(s=>`<li class="${/^\+/.test(s)?'pos':/^-\d|^-\s/.test(s)?'neg':''}">${esc(s)}</li>`).join('')}</ul>`:''}
-    ${w.q?`<p class="wq">“${esc(w.q)}”</p>`:''}
-    ${w.cr.length?`<p class="wcr">${esc(w.cr.join('\n'))}</p>`:''}
-  </article>`}).join('');
-  const left=Math.max(0,list.length-W.shown);wm.hidden=left===0;wm.textContent=`Show more (${left} left)`;
-};
-document.getElementById('wcls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W.cls=b.dataset.v;W.slot='All';W.shown=30;if(W.q){wq.value='';W.q=''}wRender()});
-document.getElementById('wslot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W.slot=b.dataset.v;W.shown=30;wRender()});
-document.getElementById('wopt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W[b.dataset.o]=!W[b.dataset.o];W.shown=30;wRender()});
-let wt;wq.addEventListener('input',()=>{clearTimeout(wt);wt=setTimeout(()=>{W.q=wq.value.trim().toLowerCase();W.shown=30;wRender()},150)});
-wm.addEventListener('click',()=>{W.shown+=30;wRender()});
-fetch('weapons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{W.all=d;wRender()}).catch(()=>{wc.textContent='Couldn’t load the weapon list. Try refreshing the page.'});
-
 const CR={"cats":["Weapon design","Scripting and fixes","Models and art","Animations","Sounds and voice","Other help"],"people":[["Sigara",136,[[0,136]]],["Lime Girl",74,[[0,67],[1,1],[2,9]]],["IAmTheOneWhoStoleYourClock",56,[[1,56]]],["Haau",27,[[2,27]]],["Colrot",26,[[0,8],[2,16],[3,2]]],["Saturn",24,[[0,24]]],["CloverCorp",23,[[0,23]]],["Raptor Dan",19,[[2,1],[3,18]]],["TheFatcat",17,[[0,5],[1,14]]],["Kibbleknight",14,[[2,14]]],["██████",12,[[0,12]]],["Kylul",11,[[3,11]]],["Nonhuman",10,[[2,10]]],["Svdl",8,[[2,8]]],["Benh",7,[[2,7]]],["Reddoh",7,[[0,7]]],["Coldchou Zhao",6,[[3,6]]],["Wendylol",6,[[2,6]]],["ChoEv",5,[[2,5]]],["Gadget",5,[[2,5]]],["CoBalt",4,[[2,4]]],["Ducksink",4,[[2,3],[5,1]]],["Marcy",4,[[0,4]]],["NeoDement",4,[[2,4]]],["RedElite",4,[[0,4]]],["SilentFox3",4,[[2,2],[3,1],[5,1]]],["Spike Nitros",4,[[2,4]]],["Blaholtzen",3,[[2,3]]],["ChickenMan",3,[[2,3]]],["Colteh",3,[[2,3]]],["Hau",3,[[2,3]]],["jugheadbomb",3,[[1,3]]],["lolripk",3,[[2,3]]],["Neodos",3,[[2,3]]],["OverPovered",3,[[2,3]]],["Papyesh",3,[[2,3]]],["Psyke",3,[[2,3]]],["Rozzy85",3,[[2,3]]],["Segab",3,[[2,3]]],["Sims_doc",3,[[2,3]]],["Sparkwire",3,[[2,2],[3,1]]],["Aftroid",2,[[2,2]]],["AltradNade",2,[[2,2]]],["Astute",2,[[2,2]]],["Barno",2,[[2,2]]],["Circle Pipe",2,[[2,2]]],["Clover",2,[[0,1],[2,1]]],["Constructor",2,[[2,2]]],["Elbagast",2,[[2,2]]],["Extra Ram",2,[[2,2]]],["FiveEyes",2,[[2,2]]],["Frying Dutchman",2,[[2,2]]],["GarlikBread",2,[[3,2]]],["Greg",2,[[2,2]]],["HellJumper",2,[[2,2]]],["Ivan",2,[[2,2]]],["Lerd",2,[[2,2]]],["Mr.PurplePigeon",2,[[3,2]]],["N-Cognito",2,[[2,1],[3,1]]],["NonchalantRaptor",2,[[2,1],[3,1]]],["NotTakenUsername",2,[[2,1],[4,1]]],["Nrek",2,[[2,2]]],["Panacek",2,[[0,2]]],["Paysus",2,[[3,2]]],["Quinjda",2,[[2,2]]],["Quinnjda",2,[[2,2]]],["Reagy",2,[[0,2]]],["Stev the Perfidious Synod",2,[[2,2]]],["The Ronin",2,[[2,2]]],["Voxel_Sigma",2,[[2,2]]],["Wizardofoz",2,[[2,2]]],["#trigger_hurt",1,[[2,1]]],["[VADN] Sputnik",1,[[2,1]]],["A Paint Bucket Named Huey",1,[[2,1]]],["abyss",1,[[2,1]]],["Air Conditioner",1,[[0,1]]],["Alaxe",1,[[2,1]]],["AlreadyADemon",1,[[2,1]]],["An Aggressive Napkin",1,[[2,1]]],["Arctic0ne",1,[[2,1]]],["Ayesdef",1,[[2,1]]],["Azl...",1,[[2,1]]],["Batandy",1,[[2,1]]],["BE NICE 2 ME",1,[[2,1]]],["Big Bob",1,[[2,1]]],["Blight",1,[[2,1]]],["BONEMAN",1,[[2,1]]],["Boomsta",1,[[2,1]]],["Camora",1,[[5,1]]],["Catmilk",1,[[2,1]]],["Chef Excellence",1,[[2,1]]],["ChoeEv",1,[[2,1]]],["ColonelBD",1,[[2,1]]],["Contrails",1,[[2,1]]],["Coolchou Zhao",1,[[2,1]]],["CoreVixen",1,[[2,1]]],["Dale",1,[[4,1]]],["Danielawesomo",1,[[2,1]]],["DannyBoi151",1,[[3,1]]],["Dejected Angel",1,[[2,1]]],["Devieus",1,[[2,1]]],["Dim",1,[[2,1]]],["Dio",1,[[4,1]]],["Donut the Vikingchap",1,[[2,1]]],["DRAG2812",1,[[2,1]]],["EmAr",1,[[2,1]]],["Ertz",1,[[2,1]]],["Ertz10",1,[[2,1]]],["Evil_Knevil",1,[[2,1]]],["FissionMetroid101",1,[[2,1]]],["Folkye",1,[[2,1]]],["FranckyFox2468",1,[[2,1]]],["Frump",1,[[2,1]]],["Gangstahwezel",1,[[2,1]]],["GBA_awesomekid",1,[[2,1]]],["Gerre",1,[[2,1]]],["Ghost1655899",1,[[2,1]]],["Ghost2924887",1,[[2,1]]],["GoatKingsworth",1,[[2,1]]],["GoLDeN [Mad Dill]",1,[[2,1]]],["Griefyn",1,[[2,1]]],["Hectates",1,[[2,1]]],["Hector",1,[[0,1]]],["Hex",1,[[3,1]]],["Hotrod McCoolgal",1,[[2,1]]],["Ianto_nia",1,[[2,1]]],["InfectedPotato",1,[[2,1]]],["Ivon",1,[[2,1]]],["JPRAS",1,[[2,1]]],["Jukebox",1,[[2,1]]],["JZeebaHookins FBI",1,[[2,1]]],["Kevin",1,[[5,1]]],["LaBoite",1,[[2,1]]],["LazerSofa",1,[[2,1]]],["Loona",1,[[2,1]]],["Lucky38",1,[[2,1]]],["LuckyGator",1,[[2,1]]],["Mac Ripley",1,[[2,1]]],["Mariodox",1,[[2,1]]],["Matt",1,[[2,1]]],["maxint33",1,[[2,1]]],["Maxxim0",1,[[2,1]]],["Maxxy",1,[[2,1]]],["McGribbles",1,[[2,1]]],["Mikufan234",1,[[1,1]]],["Mnemosynaut",1,[[2,1]]],["Mr. Bunce",1,[[2,1]]],["Mr. Funreal",1,[[2,1]]],["Mr. Gibbly",1,[[2,1]]],["Ms. Azi",1,[[2,1]]],["nanodesu64",1,[[2,1]]],["Napy da wise",1,[[2,1]]],["Neocomical22",1,[[2,1]]],["New...",1,[[2,1]]],["NintendoSnap",1,[[2,1]]],["Nirrti",1,[[2,1]]],["Noors",1,[[2,1]]],["Norman3D",1,[[2,1]]],["NotDracon",1,[[2,1]]],["okcheesestick",1,[[0,1]]],["onrick",1,[[2,1]]],["Orko",1,[[2,1]]],["Panocek",1,[[3,1]]],["Pea the Plant",1,[[2,1]]],["Peeter",1,[[2,1]]],["Phill",1,[[2,1]]],["Pie_Savvy",1,[[2,1]]],["Pixenal",1,[[2,1]]],["Populus",1,[[2,1]]],["Potato.tf",1,[[2,1]]],["Primrose",1,[[2,1]]],["Pseudo",1,[[2,1]]],["Py-Bun",1,[[2,1]]],["QUINNJDQ",1,[[2,1]]],["R E X",1,[[2,1]]],["Rotzloeffel",1,[[2,1]]],["rudolfs",1,[[2,1]]],["SedimentarySocks",1,[[3,1]]],["sedisocks",1,[[2,1]]],["ShamaNamaDD",1,[[2,1]]],["Sharl Legreg",1,[[2,1]]],["siggy",1,[[0,1]]],["Silly Girl :3",1,[[0,1]]],["Silvexatious",1,[[0,1]]],["Skaveria",1,[[2,1]]],["Skelton Hotel",1,[[2,1]]],["SleepyMocha",1,[[2,1]]],["Snood 1990",1,[[2,1]]],["Spooky Majora",1,[[2,1]]],["Square",1,[[2,1]]],["Squid Eevee",1,[[2,1]]],["squirrelmoose",1,[[2,1]]],["Stev",1,[[2,1]]],["suodoi",1,[[3,1]]],["Swaggernaut64",1,[[2,1]]],["Swagma Male",1,[[2,1]]],["Sweeny",1,[[2,1]]],["TauVee",1,[[2,1]]],["Texman",1,[[2,1]]],["The Rare Aquatic Pyro",1,[[2,1]]],["TheLazerSofa",1,[[5,1]]],["Thuper Carl",1,[[4,1]]],["TiNith",1,[[2,1]]],["Toliach",1,[[2,1]]],["tree",1,[[2,1]]],["Trollestia",1,[[2,1]]],["Urser",1,[[2,1]]],["usernamecipher",1,[[2,1]]],["Verkister",1,[[2,1]]],["VitreousGlassy",1,[[2,1]]],["Vvis",1,[[1,1]]],["walking plane",1,[[2,1]]],["Weyland",1,[[2,1]]],["When",1,[[2,1]]],["wowza",1,[[2,1]]],["Yrrzy",1,[[2,1]]],["ZoraKirby",1,[[2,1]]]],"sources":["Open Fortress","Renaissance Revival","Pre-Fortress 2","New-Old Weapons Pack"]};
 const CS=['weapon design','scripting','models','animations','sounds','other help'];
 document.getElementById('ctop').innerHTML=CR.people.slice(0,8).map(([n,c,k])=>`<div><b>${esc(n)}</b><span>${c}</span><small>${c===1?'weapon':'weapons'} · ${esc(k.map(([i])=>CS[i]).join(', '))}</small></div>`).join('');
