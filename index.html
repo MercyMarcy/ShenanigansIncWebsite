@@ -177,6 +177,43 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
 </section>
 
 <style>
+#game-rules{background:var(--bg)}
+.grules{list-style:none;padding:0;margin:36px 0 0;columns:2 340px;column-gap:24px;counter-reset:g}
+.grules li{counter-increment:g;break-inside:avoid;margin:0 0 20px;background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 18px 16px 64px;position:relative}
+.grules li::before{content:counter(g);position:absolute;left:14px;top:14px;width:36px;height:36px;display:grid;place-items:center;font:18px Bungee,sans-serif;background:var(--pop);color:#fff;border:3px solid var(--line);border-radius:50%}
+.grules b{display:block;font-size:18px;line-height:1.25}
+.grules p{margin:4px 0 0;font-size:16px}
+.grules code,.cmds code{font:600 14px ui-monospace,Consolas,monospace;background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:1px 6px}
+.cmds{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.cmds li{background:#111;color:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+.cmds code{background:#ffd400;color:#111;border-color:#111;margin-right:4px}
+#game-rules h3.sub2{font-size:clamp(22px,3.4vw,30px);margin-top:28px}
+</style>
+<section class="sec" id="game-rules" hidden>
+  <div class="wrap">
+    <h2>In-game rules</h2>
+    <p class="lede">Welcome to Shenanigans Inc! Follow these rules to keep our TF2 Classified servers fun for everyone.</p>
+    <ol class="grules">
+      <li><b>No slurs or hate speech</b><p>Homophobic or transphobic language, racial slurs and racism aren't allowed. That includes joking about, quoting or censoring slurs. General swearing is fine unless it's used to harass someone.</p></li>
+      <li><b>No NSFW or offensive sprays</b><p>Sprays with nudity, revealing clothing, sexual content or racist content aren't allowed.</p></li>
+      <li><b>No mic spamming</b><p>Don't repeatedly play sounds or music in voice chat. If you want to play music or sounds, use proximity chat: <code>Options &gt; Audio &gt; Voice &gt; Enable Proximity Chat</code></p></li>
+      <li><b>No voice chat flooding</b><p>Don't overwhelm voice chat with excessive noise, shouting or loud audio, or deliberately talk over people. Normal conversation overlap is fine.</p></li>
+      <li><b>No cheating or exploiting</b><p>Cheats, exploits, out-of-bounds areas and other unintended advantages aren't allowed.</p></li>
+      <li><b>Be respectful</b><p>Treat other players with respect. Harassment, bullying and deliberately provoking people won't be tolerated.</p></li>
+      <li><b>No political or religious discussion</b><p>Keep real-world politics and religion out of the server. We're here to enjoy TF2 Classified and custom weapons.</p></li>
+      <li><b>Use Discord for reports and appeals</b><p>Submit player reports, ban appeals and comm-ban appeals in our Discord: <code>discord.gg/sinc</code></p></li>
+    </ol>
+    <h3 class="sub2">Server commands</h3>
+    <ul class="cmds">
+      <li><code>!rtv</code> Vote to change the map</li>
+      <li><code>!nominate</code> Nominate a map for the vote</li>
+      <li><code>!calladmin</code> Ask an admin for help</li>
+      <li><code>/mm</code> or <code>/equip</code> Donor models</li>
+    </ul>
+  </div>
+</section>
+
+<style>
 #rules{background:var(--bg)}
 .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .age{flex:none;width:112px;height:112px;border-radius:50%;background:var(--pop);color:#fff;border:4px solid var(--line);box-shadow:5px 5px 0 var(--shadow);display:grid;place-items:center;text-align:center;font:30px/1 Bungee,sans-serif;transform:rotate(10deg)}
@@ -189,6 +226,7 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
 .cats{columns:2 340px;column-gap:24px;margin-top:40px}
 .cat{break-inside:avoid;margin:0 0 24px;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
 .cat h3{font-size:21px;color:#111;padding:12px 20px 13px;border-bottom:3px solid var(--line)}
+.dtag{float:right;font:700 13px Rubik,sans-serif;background:#5865f2;color:#fff;border:2px solid #111;border-radius:99px;padding:2px 10px;margin-top:3px}
 .cat ul{margin:0;padding:16px 20px 18px;list-style:none;display:grid;gap:10px}
 .cat li{position:relative;padding-left:24px;font-size:16px}
 .cat li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;background:var(--pop);border:2px solid var(--line);transform:rotate(45deg)}
@@ -462,7 +500,7 @@ const cats=[
     'No NSFW, sexually explicit or sexually suggestive content, and that includes text.',
     'Keep your profile picture, username, status and links appropriate. If staff ask you to change something and you refuse, you may be banned.',
     'Settle disputes in DMs. If an argument keeps going in public, both people may be timed out (staff can make exceptions).']},
-  {h:'Spoiler-free zone',c:'#3ad1ff',r:[
+  {h:'Spoiler-free zone',d:1,c:'#3ad1ff',r:[
     "Don't spoil newly released games, stories, series or movies in any channel, especially on release day.",
     'The no-spoiler window lasts at least 2 weeks after release.',
     'Spoiling can get you timed out.']},
@@ -471,7 +509,7 @@ const cats=[
     'No advertising servers, communities, services or your own content without staff permission.',
     'No AI-generated spam or slop, including images and videos.']},
   {h:'Stay on topic',c:'#fff36b',r:[
-    'Keep each conversation in the channel it belongs in.',
+    'On Discord, keep each conversation in the channel it belongs in.',
     'No political or religious discussion, on Discord or in-game.']},
   {h:'Voice chat',c:'#ff9a3c',r:[
     'No ear-rape, super loud audio, disruptive soundboards or inappropriate sounds.',
@@ -482,7 +520,7 @@ const cats=[
     'Toxic or deliberately disruptive play may be punished.',
     'Every Discord rule applies on the game servers too.',
     'Serious offenses on a game server can also lead to Discord moderation.']},
-  {h:'Weapons, feedback & devs',c:'#c9a7ff',r:[
+  {h:'Weapons, feedback & devs',d:1,c:'#c9a7ff',r:[
     'Post feedback on new weapons and balance changes in the weapon feedback channel, not in the general chats.',
     "Don't harass the developers over weapon changes, balance or development.",
     'More in-game or Discord-specific rules may be added.']},
@@ -492,7 +530,7 @@ const cats=[
     'Staff decisions stand unless they are successfully appealed or overturned.']}
 ];
 document.getElementById('ruleList').innerHTML=cats.map(c=>`
-  <article class="cat"><h3 style="background:${c.c}">${esc(c.h)}</h3><ul>${c.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+  <article class="cat"><h3 style="background:${c.c}">${esc(c.h)}${c.d?'<span class="dtag">Discord</span>':''}</h3><ul>${c.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 
 const path=['Administrator','Senior Administrator','Head Administrator','Staff Manager','Ash/Marcy (Owner)'];
 document.getElementById('path').innerHTML=path.map(p=>`<li><span>${esc(p)}</span></li>`).join('');
@@ -529,11 +567,13 @@ document.getElementById('cgroups').innerHTML=CR.cats.map((cat,ci)=>{const list=C
 document.getElementById('cgroups').addEventListener('click',e=>{const b=e.target.closest('.cmore');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.closest('.cgroup').querySelectorAll('.xtra').forEach(li=>li.hidden=!open);b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':`Show ${b.dataset.n} more`;if(!open)b.closest('.cgroup').scrollIntoView({block:'nearest'})});
 document.getElementById('csrc').innerHTML=CR.sources.map(s=>`<li>${esc(s)}</li>`).join('');
 
-// In-game (Steam MOTD) detection: open the site at the rules.
+// In-game (Steam MOTD) detection: show the in-game rules instead of the community rules, and open there.
 const inGame=/Valve Steam|GameOverlay|Valve Client|Valve Source/i.test(navigator.userAgent)||/[?&]ingame\b/i.test(location.search)||location.hash==='#ingame';
 if(inGame&&(!location.hash||location.hash==='#ingame')){
   document.documentElement.classList.add('ingame');
-  let moved=false;const goRules=()=>{const r=document.getElementById('rules');if(r&&!moved){r.scrollIntoView({behavior:'instant',block:'start'});}};
+  const gr=document.getElementById('game-rules');gr.hidden=false;document.getElementById('rules').hidden=true;
+  for(const a of document.querySelectorAll('nav a[href="#rules"]'))a.setAttribute('href','#game-rules');
+  let moved=false;const goRules=()=>{if(!moved)gr.scrollIntoView({behavior:'instant',block:'start'})};
   goRules();addEventListener('load',()=>{goRules();moved=true});
 }
 
