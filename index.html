@@ -70,8 +70,16 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .fine{font-size:13px;margin-top:22px;opacity:.8}
-.art{width:100%;max-width:480px;height:auto;display:block;margin-left:auto;border:5px solid var(--line);border-radius:28px;box-shadow:10px 10px 0 var(--shadow)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:360px;margin:0 auto}}
+.reel{width:100%;max-width:640px;margin-left:auto;background:#111;border:5px solid var(--line);border-radius:22px;box-shadow:10px 10px 0 var(--shadow);overflow:hidden}
+.reel video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain;cursor:pointer}
+.rbar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:10px 12px;background:#111;color:#fff;border-top:3px solid var(--line)}
+.rbar button{width:44px;height:44px;display:grid;place-items:center;border:2px solid #ffd400;border-radius:10px;background:#1d1d1d;color:#ffd400;cursor:pointer;padding:0}
+.rbar button svg{width:20px;height:20px;fill:currentColor}
+.rbar .rinfo{flex:1 1 120px;min-width:0;font-size:14px;line-height:1.25}
+.rbar .rinfo b{display:block;font-size:15px;color:#ffd400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvol{display:flex;align-items:center;gap:8px}
+.rvol input{width:110px;accent-color:#ff2e88;height:44px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{margin:0 auto}}
 </style>
 <header class="hero" id="top">
   <div class="wrap">
@@ -86,7 +94,19 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
       <p class="fine">discord.gg/sinc &middot; a totally legitimate business, we promise</p>
     </div>
 
-    <img class="art" src="hero.jpg" alt="Shenanigans Inc server icon" width="720" height="720">
+    <div class="reel" id="reel">
+      <video id="rv" playsinline muted preload="metadata" poster="clips/p01.jpg" aria-label="Server clips"></video>
+      <div class="rbar">
+        <button type="button" id="rprev" aria-label="Previous clip"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button type="button" id="rplay" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="rplayi" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button type="button" id="rnext" aria-label="Next clip"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <div class="rinfo"><b id="rtitle">Server clips</b><span id="rcount">1 / 15</span></div>
+        <div class="rvol">
+          <button type="button" id="rmute" aria-label="Unmute"><svg viewBox="0 0 24 24"><path id="rmutei" d="M3 9v6h4l5 5V4L7 9zM16.5 8.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="2" fill-rule="evenodd"/></svg></button>
+          <input type="range" id="rvol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -201,7 +221,7 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
       <li><b>No cheating or exploiting</b><p>Cheats, exploits, out-of-bounds areas and other unintended advantages aren't allowed.</p></li>
       <li><b>Be respectful</b><p>Treat other players with respect. Harassment, bullying and deliberately provoking people won't be tolerated.</p></li>
       <li><b>No political or religious discussion</b><p>Keep real-world politics and religion out of the server. We're here to enjoy TF2 Classified and custom weapons.</p></li>
-      <li><b>Use Discord for reports and appeals</b><p>Submit player reports, ban appeals and comm-ban appeals in our Discord: <code>discord.gg/sinc</code></p></li>
+      <li><b>Use Discord for reports and appeals</b><p>Submit player reports, ban appeals and comm-ban appeals in our Discord: <code>discord.gg/sinc</code>. You can look up bans on our SourceBans at <a href="http://sourcebans.shenanigans-inc.net/index.php?p=home">sourcebans.shenanigans-inc.net</a>.</p></li>
     </ol>
     <h3 class="sub2">Server commands</h3>
     <ul class="cmds">
@@ -240,6 +260,9 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.5vw,16px);align-items:end;margin-top:24px}
 .ladder div{display:flex;flex-direction:column;justify-content:flex-end}
 .ladder i{display:block;border:3px solid var(--line);border-radius:10px 10px 0 0;box-shadow:4px 0 0 var(--shadow)}
+.sb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 0;font-weight:700}
+.sb .btn{min-height:44px;padding:8px 18px;font-size:16px}
+footer a{color:#ffd400}
 .ladder span{font-weight:700;font-size:clamp(13px,1.8vw,16px);text-align:center;padding-top:8px;line-height:1.2}
 </style>
 <section class="sec" id="rules">
@@ -248,6 +271,7 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
       <div>
         <h2>Server rules</h2>
         <p class="lede">Welcome to Shenanigans Inc! These rules keep the community fun, welcoming and fair. They cover the Discord and every one of our game servers.</p>
+        <p class="sb">Want to check a ban or comm-ban? <a class="btn ghost" href="http://sourcebans.shenanigans-inc.net/index.php?p=home">View our SourceBans</a></p>
       </div>
       <div class="age" aria-label="16 and over community">16+<small>community</small></div>
     </div>
@@ -344,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 <footer>
   <div class="wrap">
     <span>&copy; Shenanigans Inc. Not a real company. Probably.</span>
-    <span>Fan community; not affiliated with Valve or any game publisher.</span>
+    <span><a href="http://sourcebans.shenanigans-inc.net/index.php?p=home">SourceBans</a> &middot; Fan community; not affiliated with Valve or any game publisher.</span>
   </div>
 </footer>
 
@@ -576,6 +600,25 @@ if(inGame&&(!location.hash||location.hash==='#ingame')){
   let moved=false;const goRules=()=>{if(!moved)gr.scrollIntoView({behavior:'instant',block:'start'})};
   goRules();addEventListener('load',()=>{goRules();moved=true});
 }
+
+// Clip reel in the hero.
+const CLIPS=[['Shenanigans Inc Overture'],['Utterly shameless'],[],[],[],[],[],[],[],[],["Heavy's new weapon"],[],[],[],[]].map((t,i)=>{const n=String(i+1).padStart(2,'0');return{src:`clips/clip${n}.mp4`,poster:`clips/p${n}.jpg`,title:t[0]||`Server clip ${i+1}`}});
+const rv=document.getElementById('rv'),rplay=document.getElementById('rplay'),rmute=document.getElementById('rmute'),rvol=document.getElementById('rvol');
+const ICON={pause:'M6 5h4v14H6zM14 5h4v14h-4z',play:'M7 4v16l13-8z',muted:'M3 9v6h4l5 5V4L7 9zM16.5 8.5l5 5m0-5-5 5',on:'M3 9v6h4l5 5V4L7 9zM15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12'};
+let ri=0;
+const noAuto=(typeof inGame!=='undefined'&&inGame)||matchMedia('(prefers-reduced-motion: reduce)').matches||/Valve Steam|GameOverlay|Valve Client|Valve Source/i.test(navigator.userAgent)||/[?&]ingame\b/i.test(location.search);
+const rSync=()=>{document.getElementById('rplayi').setAttribute('d',rv.paused?ICON.play:ICON.pause);rplay.setAttribute('aria-label',rv.paused?'Play':'Pause');const m=rv.muted||rv.volume===0;document.getElementById('rmutei').setAttribute('d',m?ICON.muted:ICON.on);rmute.setAttribute('aria-label',m?'Unmute':'Mute')};
+const rLoad=(i,play)=>{ri=(i+CLIPS.length)%CLIPS.length;const c=CLIPS[ri];rv.poster=c.poster;rv.src=c.src;document.getElementById('rtitle').textContent=c.title;document.getElementById('rcount').textContent=`${ri+1} / ${CLIPS.length}`;if(play){const p=rv.play();if(p)p.catch(()=>rSync())}rSync()};
+rv.volume=+rvol.value;
+rv.addEventListener('ended',()=>rLoad(ri+1,true));
+rv.addEventListener('play',rSync);rv.addEventListener('pause',rSync);rv.addEventListener('volumechange',rSync);
+rv.addEventListener('click',()=>{rv.paused?rv.play().catch(()=>{}):rv.pause()});
+rplay.addEventListener('click',()=>{rv.paused?rv.play().catch(()=>{}):rv.pause()});
+document.getElementById('rprev').addEventListener('click',()=>rLoad(ri-1,true));
+document.getElementById('rnext').addEventListener('click',()=>rLoad(ri+1,true));
+rmute.addEventListener('click',()=>{if(rv.muted||rv.volume===0){rv.muted=false;if(rv.volume===0){rv.volume=0.6;rvol.value=0.6}}else rv.muted=true});
+rvol.addEventListener('input',()=>{rv.volume=+rvol.value;rv.muted=rv.volume===0});
+rLoad(0,!noAuto);
 
 }
 </script>
