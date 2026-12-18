@@ -36,7 +36,9 @@ nav .wrap{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;min-heigh
 nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:700;flex-wrap:wrap}
 nav ul a{text-decoration:none;padding:10px 2px;display:inline-block}
 nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
-@media(max-width:620px){nav ul{order:3;width:100%;justify-content:space-between}}
+nav .btn.ghost{background:var(--card);color:var(--ink)}
+@media(max-width:480px){nav .btn{padding:6px 12px;font-size:14px}}
+@media(max-width:620px){nav ul{order:3;width:100%;justify-content:space-between;gap:0 10px;font-size:15px}}
 </style>
 <nav>
   <div class="wrap">
@@ -51,6 +53,7 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <li><a href="#staff">Staff</a></li>
       <li><a href="#credits">Credits</a></li>
     </ul>
+    <a class="btn ghost" href="https://ko-fi.com/shenanigansinc">Support us</a>
     <a class="btn" href="https://discord.gg/sinc">Join Discord</a>
   </div>
 </nav>
@@ -121,6 +124,39 @@ nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
       <a class="btn" href="https://github.com/CloverCorp/ShenanigansInc-assets">Get the assets</a>
     </div>
     <div class="grid" id="srvList"></div>
+  </div>
+</section>
+
+<style>
+.kofi{background:#ff2e88;color:#fff;padding:clamp(40px,6vw,64px) 0;border-top:4px solid #111}
+.kofi .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.kofi h2{font-size:clamp(28px,5vw,44px)}
+.kofi p{margin:10px 0 0;font-size:18px;max-width:52ch}
+.kofi .btn{background:#fff;color:#111;border-color:#111;font-size:19px;min-height:56px;padding:12px 26px}
+.kofi .wrap>div:first-child{flex:1 1 360px}
+.kofi .btn{margin-top:22px}
+.perk{flex:1 1 340px;max-width:520px;background:#fff;color:#111;border:3px solid #111;border-radius:18px;box-shadow:7px 7px 0 #111;padding:20px 22px}
+.perk h3{font-size:clamp(20px,3vw,24px)}
+.perk p{font-size:16px;margin:8px 0 0}
+.perk ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.perk li{font-weight:700;font-size:15px;padding:4px 12px;border:2px solid #111;border-radius:99px;background:#ffd400}
+.chat{margin-top:16px;background:#1d1d1d;color:#eee;border-radius:10px;padding:10px 14px;font:15px/1.4 Verdana,Arial,sans-serif;overflow-wrap:anywhere}
+.chat .t{color:#ff7ab2;font-weight:700}.chat .n{color:#7ee0ff;font-weight:700}.chat .m{color:#d7ff7a}
+.chat small{display:block;margin-top:6px;font:12px Rubik,sans-serif;color:#aaa}
+</style>
+<section class="kofi" id="support">
+  <div class="wrap">
+    <div>
+      <h2>Support the servers</h2>
+      <p>Enjoying Shenanigans Inc? You can chip in on Ko-fi to support the servers. It's completely optional, and much appreciated.</p>
+      <a class="btn" href="https://ko-fi.com/shenanigansinc">Donate on Ko-fi</a>
+    </div>
+    <div class="perk">
+      <h3>$15+ donator perk</h3>
+      <p>As a thank-you for your support, donors who contribute $15 or more will receive a custom server tag with a fully customizable color scheme, including:</p>
+      <ul><li>Tag color</li><li>Name color</li><li>Text color</li></ul>
+      <div class="chat"><span class="t">[Donator]</span> <span class="n">YourName</span>: <span class="m">gg everyone!</span><small>Example tag. You pick all three colors.</small></div>
+    </div>
   </div>
 </section>
 
@@ -492,6 +528,14 @@ document.getElementById('ctop').innerHTML=CR.people.slice(0,8).map(([n,c,k])=>`<
 document.getElementById('cgroups').innerHTML=CR.cats.map((cat,ci)=>{const list=CR.people.map(([n,,k])=>{const e=k.find(([i])=>i===ci);return e?[n,e[1]]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));return list.length?`<div class="cgroup"><h3>${esc(cat)}<small>${list.length} ${list.length===1?'person':'people'}</small></h3><ul class="names">${list.map(([n,c],j)=>`<li${list.length>40&&j>=24?' class="xtra" hidden':''}>${esc(n)}${c>1?`<i>${c}</i>`:''}</li>`).join('')}</ul>${list.length>40?`<button type="button" class="btn ghost cmore" aria-expanded="false" data-n="${list.length-24}">Show ${list.length-24} more</button>`:''}</div>`:''}).join('');
 document.getElementById('cgroups').addEventListener('click',e=>{const b=e.target.closest('.cmore');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.closest('.cgroup').querySelectorAll('.xtra').forEach(li=>li.hidden=!open);b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':`Show ${b.dataset.n} more`;if(!open)b.closest('.cgroup').scrollIntoView({block:'nearest'})});
 document.getElementById('csrc').innerHTML=CR.sources.map(s=>`<li>${esc(s)}</li>`).join('');
+
+// In-game (Steam MOTD) detection: open the site at the rules.
+const inGame=/Valve Steam|GameOverlay|Valve Client|Valve Source/i.test(navigator.userAgent)||/[?&]ingame\b/i.test(location.search)||location.hash==='#ingame';
+if(inGame&&(!location.hash||location.hash==='#ingame')){
+  document.documentElement.classList.add('ingame');
+  let moved=false;const goRules=()=>{const r=document.getElementById('rules');if(r&&!moved){r.scrollIntoView({behavior:'instant',block:'start'});}};
+  goRules();addEventListener('load',()=>{goRules();moved=true});
+}
 
 }
 </script>
