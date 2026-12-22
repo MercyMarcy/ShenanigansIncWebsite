@@ -285,7 +285,7 @@ footer a{color:#ff9cbf}
 
     <div class="sub">
       <h3>Got a problem?</h3>
-      <p>Bring moderation concerns to staff privately, in this order. If nobody gets back to you, you can contact Ash/Marcy (Owner) directly. Please don't hassle staff about decisions in public.</p>
+      <p>Bring moderation concerns to staff privately, in this order. Please don't hassle staff about decisions in public.</p>
       <ol class="path" id="path"></ol>
     </div>
 
@@ -556,7 +556,7 @@ const cats=[
 document.getElementById('ruleList').innerHTML=cats.map(c=>`
   <article class="cat"><h3 style="background:${c.c}">${esc(c.h)}${c.d?'<span class="dtag">Discord</span>':''}</h3><ul>${c.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 
-const path=['Administrator','Senior Administrator','Head Administrator','Staff Manager','Ash/Marcy (Owner)'];
+const path=['Administrator','Senior Administrator','Head Administrator','Staff Manager'];
 document.getElementById('path').innerHTML=path.map(p=>`<li><span>${esc(p)}</span></li>`).join('');
 
 const ladder=[['Warning',22,'#ffe0f0'],['Mute',40,'#ff9cbf'],['Kick',58,'#ff7eb6'],['Temp ban',78,'#ff5dd6'],['Perm ban',100,'#e0112b']];
