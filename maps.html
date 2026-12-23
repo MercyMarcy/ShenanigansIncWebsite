@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shenanigans Inc maps</title>
+<meta name="description" content="Download every map on the Shenanigans Inc servers before you join, all at once or one at a time.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff9cbf,#1a0f17);--ink:light-dark(#111,#ffe6f2);--line:light-dark(#111,#ff9cbf);--card:light-dark(#fff,#2a1a26);--pop:#ff5dd6;--shadow:light-dark(#111,#000)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,5vw,42px)}
+a{color:inherit}
+code{font:600 .92em ui-monospace,Consolas,monospace;background:light-dark(#ffe0f0,#3a2034);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;font:700 17px Rubik,sans-serif;text-decoration:none;color:#111;background:var(--pop);border:3px solid var(--line);box-shadow:5px 5px 0 var(--shadow);border-radius:14px;cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px dashed var(--pop);outline-offset:3px}
+.sec{padding:clamp(48px,8vw,88px) 0;border-top:4px solid var(--line)}
+.lede{max-width:62ch;font-size:18px;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;min-height:68px;padding-block:8px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:10px;font:24px Bungee,sans-serif;text-decoration:none;margin-right:auto}
+.logo img{width:44px;height:44px;flex:none;border-radius:12px;border:3px solid var(--line)}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:700;flex-wrap:wrap}
+nav ul a{text-decoration:none;padding:10px 2px;display:inline-block}
+nav .btn{min-height:44px;padding:6px 16px;font-size:15px}
+@media(max-width:480px){nav .btn{padding:6px 12px;font-size:14px}}
+@media(max-width:620px){nav ul{order:3;width:100%;justify-content:space-between;gap:0 10px;font-size:15px}}
+
+#top{background:#141414;color:#fff;border-top:0}
+#top .lede{color:#e8e8e8}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stats span{font:700 16px Rubik,sans-serif;background:#ff9cbf;color:#111;border:3px solid #ff9cbf;border-radius:99px;padding:4px 14px}
+
+.all{margin-top:32px;background:#ff7eb6;color:#111;border:3px solid #111;border-radius:20px;box-shadow:8px 8px 0 #000;padding:clamp(18px,3vw,28px)}
+.all h2{font-size:clamp(24px,4vw,34px)}
+.all ol{margin:14px 0 0;padding-left:1.4em;display:grid;gap:6px;max-width:70ch}
+.all code{background:#ffd0e6;color:#111}
+.all .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}
+.all .btn{border-color:#111;box-shadow:5px 5px 0 #111;font-size:19px;min-height:56px}
+.all .note{font-size:15px;margin:0;max-width:52ch}
+.warn{margin-top:16px;background:#fff;border:3px dashed #111;border-radius:14px;padding:10px 14px;font-size:15px;max-width:70ch}
+.tip{margin:14px 0 0;font-size:15px;max-width:70ch}
+
+.prog{margin-top:20px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:16px}
+.bar{height:26px;background:#ffe0f0;border:3px solid #111;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#ff5dd6 0 14px,#ff3fc8 14px 28px);transition:width .3s}
+.ptext{font-weight:700;margin:10px 0 0}
+.psub{font-size:14px;margin:4px 0 0;opacity:.8;overflow-wrap:anywhere}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pbtns .btn{min-height:44px;font-size:15px;padding:6px 16px;box-shadow:4px 4px 0 #111;border-color:#111}
+.errs{margin:10px 0 0;padding-left:1.2em;font-size:14px;color:#b0003a;max-height:160px;overflow:auto}
+
+.list .ctl{display:grid;gap:14px;margin-top:22px}
+.list .top{display:flex;flex-wrap:wrap;gap:12px}
+.search{flex:1 1 280px;max-width:520px;min-height:48px;font:16px Rubik,sans-serif;padding:10px 14px;border:3px solid var(--line);border-radius:12px;background:#fff;color:#111}
+select{min-height:48px;font:700 15px Rubik,sans-serif;padding:8px 12px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:6px 14px;font:700 15px Rubik,sans-serif;border:3px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pop);color:#111}
+.chips button small{font-weight:500;opacity:.75;margin-left:4px}
+.count{font-size:15px;margin:6px 0 0}
+.maps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.maps li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 16px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px}
+.maps b{font-weight:700;overflow-wrap:anywhere}
+.maps .mode{display:block;font-size:13px;opacity:.75}
+.maps .size{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.maps .btn{min-height:42px;padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--shadow)}
+@media(max-width:520px){.maps li{grid-template-columns:minmax(0,1fr) auto}.maps .size{grid-row:2;grid-column:1}.maps .btn{grid-row:1/3;grid-column:2}}
+.more{margin:24px auto 0;display:flex}
+.empty{margin-top:18px;background:var(--card);border:3px dashed var(--line);border-radius:14px;padding:16px}
+
+footer{background:#111;color:#fff;border-top:3px solid #ff9cbf;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:22px;max-width:1240px}
+footer a{color:#ff9cbf}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Shenanigans Inc home">
+      <img src="icon.png" alt="" width="44" height="44">
+      Shenanigans Inc
+    </a>
+    <ul>
+      <li><a href="index.html#servers">Servers</a></li>
+      <li><a href="weapons.html">Weapons</a></li>
+      <li><a href="#top" aria-current="page">Maps</a></li>
+      <li><a href="index.html#rules">Rules</a></li>
+      <li><a href="index.html#staff">Staff</a></li>
+    </ul>
+    <a class="btn ghost" href="https://ko-fi.com/shenanigansinc">Support us</a>
+    <a class="btn" href="https://discord.gg/sinc">Join Discord</a>
+  </div>
+</nav>
+
+<section class="sec" id="top">
+  <div class="wrap">
+    <h1 style="font-size:clamp(34px,6vw,56px)">Map downloads</h1>
+    <p class="lede">Grab our maps before you join, so you go straight into the game instead of sitting on a loading screen. Get all of them at once, or just the ones you want.</p>
+    <div class="stats" id="stats" hidden></div>
+
+    <div class="all" id="all">
+      <h2>Download everything</h2>
+      <ol>
+        <li>Click <b>Download all maps</b> below.</li>
+        <li>Pick your game's maps folder. In Steam, right-click <b>TF2 Classified</b>, choose <b>Manage → Browse local files</b>, then open <code>tf2classified\download\maps</code>.</li>
+        <li>Allow the browser to save files there, and leave this tab open until it's done.</li>
+      </ol>
+      <div class="row">
+        <button type="button" class="btn" id="dlAll" disabled>Download all maps</button>
+        <p class="note">Maps you already have are skipped. When we add new maps, click it again and you'll only get the new ones.</p>
+      </div>
+      <p class="tip">If the browser says it can't open your game folder (it blocks anything inside <code>Program Files</code>), make a new folder on your Desktop, download into that, then move the maps into the game's maps folder.</p>
+      <div class="warn" id="noFolder" hidden>Your browser can't save into a folder. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer to download everything at once, or grab maps one at a time from the list below.</div>
+
+      <div class="prog" id="prog" hidden aria-live="polite">
+        <div class="bar"><i id="pbar"></i></div>
+        <p class="ptext" id="ptext"></p>
+        <p class="psub" id="psub"></p>
+        <ul class="errs" id="errs" hidden></ul>
+        <div class="pbtns">
+          <button type="button" class="btn ghost" id="stop">Stop</button>
+          <button type="button" class="btn" id="retry" hidden>Try the failed ones again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec list">
+  <div class="wrap">
+    <h2>All maps</h2>
+    <div class="ctl">
+      <div class="top">
+        <input class="search" id="q" type="search" placeholder="Search maps" aria-label="Search maps">
+        <select id="sort" aria-label="Sort maps">
+          <option value="name">A to Z</option>
+          <option value="big">Biggest first</option>
+          <option value="small">Smallest first</option>
+        </select>
+      </div>
+      <div class="chips" id="modes" aria-label="Game mode"></div>
+    </div>
+    <p class="count" id="count">Loading maps…</p>
+    <ul class="maps" id="maps"></ul>
+    <button type="button" class="btn more" id="more" hidden>Show more</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Shenanigans Inc. <a href="index.html">Back to the main site</a></span>
+    <span>Fan community; not affiliated with Valve or any game publisher.</span>
+  </div>
+</footer>
+
+<script>
+{
+const LIST_URLS=['https://sinc-status.amberlbsn.workers.dev/maps','maps.json'];
+const FILE_BASE='https://maps.shenanigansinc.us.com/maps/';
+const PARALLEL=4,TRIES=3,PAGE=60;
+const MODES={ctf:'Capture the flag',cp:'Control points',pl:'Payload',plr:'Payload race',koth:'King of the hill',arena:'Arena',mvm:'Mann vs. Machine',sd:'Special delivery',pd:'Player destruction',tc:'Territorial control',dom:'Domination',vip:'VIP',vipr:'VIP race',rd:'Robot destruction',pass:'PASS Time',tr:'Training',trade:'Trade',jump:'Jump',surf:'Surf',mge:'MGE',dm:'Deathmatch',ffa:'Free for all',zs:'Zombie survival',zf:'Zombie fortress',vsh:'Versus Saxton Hale',ph:'Prop hunt',bball:'Basketball',ultiduo:'Ultiduo',achievement:'Achievement',idle:'Idle',duel:'Duel',gg:'Gun game',mario:'Mario'};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=b=>b>=1073741824?(b/1073741824).toFixed(b>=10737418240?0:1)+' GB':b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const fmtTime=s=>!isFinite(s)||s<=0?'':s<90?'under 2 minutes left':s<5400?`about ${Math.round(s/60)} minutes left`:`about ${(s/3600).toFixed(1)} hours left`;
+const url=n=>FILE_BASE+n.split('/').map(encodeURIComponent).join('/');
+const base=n=>n.split('/').pop();
+const prefix=n=>{const b=base(n).toLowerCase(),m=/^([a-z]{2,12})_/.exec(b);return m&&MODES[m[1]]?m[1]:'other'};
+
+const S={all:[],q:'',mode:'all',sort:'name',shown:PAGE};
+const modeLabel=k=>k==='other'?'Other':MODES[k];
+
+const render=()=>{
+  const words=S.q.split(/\s+/).filter(Boolean);
+  const hit=f=>words.every(w=>f.n.toLowerCase().includes(w));
+  const found=S.all.filter(hit);
+  const keys=[...new Set(S.all.map(f=>f.m))].sort((a,b)=>a==='other'?1:b==='other'?-1:modeLabel(a).localeCompare(modeLabel(b)));
+  if(S.mode!=='all'&&!keys.includes(S.mode))S.mode='all';
+  $('modes').innerHTML=keys.length>1?[`<button type="button" data-v="all" aria-pressed="${S.mode==='all'}">All<small>${found.length}</small></button>`,...keys.map(k=>`<button type="button" data-v="${k}" aria-pressed="${S.mode===k}">${esc(modeLabel(k))}<small>${found.filter(f=>f.m===k).length}</small></button>`)].join(''):'';
+  let list=S.mode==='all'?found:found.filter(f=>f.m===S.mode);
+  list=[...list].sort(S.sort==='big'?(a,b)=>b.s-a.s:S.sort==='small'?(a,b)=>a.s-b.s:(a,b)=>a.n.localeCompare(b.n,'en',{sensitivity:'base',numeric:true}));
+  const total=list.reduce((t,f)=>t+f.s,0);
+  $('count').textContent=`${list.length} map${list.length===1?'':'s'} · ${fmt(total)}${S.q?` matching “${$('q').value.trim()}”`:''}`;
+  $('maps').innerHTML=list.slice(0,S.shown).map(f=>`<li><div><b>${esc(base(f.n))}</b><span class="mode">${esc(modeLabel(f.m))}${f.n.includes('/')?' · '+esc(f.n.split('/').slice(0,-1).join('/')):''}</span></div><span class="size">${fmt(f.s)}</span><a class="btn" href="${esc(url(f.n))}" download="${esc(base(f.n))}" aria-label="Download ${esc(base(f.n))}">Download</a></li>`).join('');
+  const left=Math.max(0,list.length-S.shown);$('more').hidden=!left;$('more').textContent=`Show more (${left} left)`;
+};
+$('q').addEventListener('input',()=>{S.q=$('q').value.trim().toLowerCase();S.shown=PAGE;render()});
+$('sort').addEventListener('change',()=>{S.sort=$('sort').value;S.shown=PAGE;render()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;S.shown=PAGE;render()});
+$('more').addEventListener('click',()=>{S.shown+=PAGE;render()});
+
+const load=async()=>{
+  for(const u of LIST_URLS){
+    try{
+      const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;
+      const d=await r.json();const files=Array.isArray(d)?d:d.files;
+      if(!Array.isArray(files)||!files.length)continue;
+      return files.filter(f=>f&&typeof f.n==='string'&&f.n&&!f.n.includes('..')).map(f=>({n:f.n.replace(/^\/+/,''),s:+f.s||0,m:prefix(f.n)}));
+    }catch(e){}
+  }
+  return null;
+};
+load().then(files=>{
+  if(!files){$('count').textContent='';$('maps').outerHTML='<div class="empty" id="maps">The map list isn’t available right now. Try again in a bit, or ask on our Discord.</div>';return}
+  S.all=files;
+  const total=files.reduce((t,f)=>t+f.s,0);
+  $('stats').innerHTML=`<span>${files.length} maps</span><span>${fmt(total)} in total</span>`;$('stats').hidden=false;
+  $('dlAll').disabled=!canFolder;
+  render();
+});
+
+/* ---------- Download everything into a folder ---------- */
+const canFolder='showDirectoryPicker' in window&&window.isSecureContext;
+if(!canFolder){$('noFolder').hidden=false;$('dlAll').disabled=true}
+
+let job=null,wake=null;
+const keepAwake=async()=>{try{if(job&&!document.hidden&&'wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',keepAwake);
+window.addEventListener('beforeunload',e=>{if(job&&!job.done){e.preventDefault();e.returnValue=''}});
+
+const subdir=async(root,path)=>{let d=root;for(const part of path.split('/').slice(0,-1))d=await d.getDirectoryHandle(part,{create:true});return d};
+const have=async(dir,name,size)=>{try{const f=await(await dir.getFileHandle(name)).getFile();return f.size===size}catch(e){return false}};
+
+const ui=()=>{
+  if(!job)return;
+  const j=job,now=performance.now();
+  j.samples.push([now,j.got]);while(j.samples.length>2&&now-j.samples[0][0]>8000)j.samples.shift();
+  const [t0,b0]=j.samples[0],speed=now-t0>500?(j.got-b0)/((now-t0)/1000):0;
+  const pct=j.need?Math.min(100,j.got/j.need*100):100;
+  $('pbar').style.width=(j.done?100:pct)+'%';
+  if(j.done){
+    $('ptext').textContent=j.stopped?`Stopped. ${j.ok} map${j.ok===1?'':'s'} downloaded so far. Click Download all maps to pick up where you left off.`
+      :j.failed.length?`Finished with problems: ${j.ok} downloaded, ${j.skip} already up to date, ${j.failed.length} failed.`
+      :`All done! ${j.ok} map${j.ok===1?'':'s'} downloaded${j.skip?`, ${j.skip} you already had`:''}. Have fun!`;
+    $('psub').textContent=(j.ok||j.skip)&&j.root.name?`Saved in the “${j.root.name}” folder.`:'';
+  }else if(j.checking){
+    $('ptext').textContent=`Checking which maps you already have… (${j.checked} of ${j.total})`;$('psub').textContent='';
+  }else{
+    $('ptext').textContent=`${fmt(j.got)} of ${fmt(j.need)} · ${j.ok} of ${j.todo} maps${j.skip?` (${j.skip} already up to date)`:''}${speed?` · ${fmt(speed)}/s`:''}${speed?' · '+fmtTime((j.need-j.got)/speed):''}`;
+    $('psub').textContent=j.active.size?'Downloading: '+[...j.active].join(', '):'';
+  }
+  $('errs').hidden=!j.failed.length;$('errs').innerHTML=j.failed.map(f=>`<li>${esc(base(f.n))}: ${esc(f.why)}</li>`).join('');
+  $('stop').hidden=j.done;$('retry').hidden=!j.done||!j.failed.length||j.stopped;
+  $('dlAll').disabled=!j.done;
+};
+
+const fetchInto=async(j,f,dir)=>{
+  let lastErr;
+  for(let t=1;t<=TRIES;t++){
+    if(j.ctrl.signal.aborted)throw new DOMException('stopped','AbortError');
+    let counted=0;
+    try{
+      const r=await fetch(url(f.n),{signal:j.ctrl.signal,cache:'no-store'});
+      if(!r.ok){const e=new Error(r.status===404?'not found on the server':`server said ${r.status}`);e.name=r.status===404||r.status===403?'Final':'Http';throw e}
+      const fh=await dir.getFileHandle(base(f.n),{create:true});
+      const w=await fh.createWritable();
+      const count=new TransformStream({transform(chunk,c){counted+=chunk.byteLength;j.got+=chunk.byteLength;c.enqueue(chunk)}});
+      await r.body.pipeThrough(count).pipeTo(w,{signal:j.ctrl.signal});
+      return;
+    }catch(e){
+      j.got-=counted;lastErr=e;
+      if(e.name==='AbortError'||j.ctrl.signal.aborted)throw e;
+      if(e.name==='Final'||e.name==='NotAllowedError'||e.name==='QuotaExceededError'||e.name==='NoModificationAllowedError')break;
+      await new Promise(r=>setTimeout(r,1500*t));
+    }
+  }
+  throw lastErr;
+};
+const whyOf=e=>e.name==='QuotaExceededError'?'your drive is full':e.name==='NotAllowedError'?'the browser wasn’t allowed to save there':e.name==='TypeError'?'connection problem':(e.message||String(e));
+
+const run=async(root,only)=>{
+  const j=job={root,ctrl:new AbortController(),got:0,need:0,ok:0,skip:0,todo:0,total:0,checked:0,checking:true,failed:[],active:new Set(),samples:[],done:false,stopped:false};
+  $('prog').hidden=false;$('dlAll').disabled=true;keepAwake();
+  const tick=setInterval(ui,400);ui();
+  try{
+    const src=only||S.all;j.total=src.length;
+    const queue=[];
+    for(const f of src){
+      const dir=await subdir(root,f.n);
+      if(await have(dir,base(f.n),f.s))j.skip++;else{queue.push([f,dir]);j.need+=f.s}
+      j.checked++;
+    }
+    j.todo=queue.length;j.checking=false;j.samples=[];
+    const worker=async()=>{
+      while(queue.length&&!j.ctrl.signal.aborted){
+        const [f,dir]=queue.shift();const label=base(f.n);j.active.add(label);
+        try{await fetchInto(j,f,dir);j.ok++}
+        catch(e){if(e.name!=='AbortError'&&!j.ctrl.signal.aborted)j.failed.push({...f,why:whyOf(e)});}
+        finally{j.active.delete(label)}
+      }
+    };
+    await Promise.all(Array.from({length:PARALLEL},worker));
+  }catch(e){
+    if(e.name!=='AbortError')j.failed.push({n:'(folder)',s:0,why:whyOf(e)});
+  }
+  j.stopped=j.ctrl.signal.aborted;j.done=true;clearInterval(tick);ui();
+  try{wake&&wake.release()}catch(e){}wake=null;
+};
+
+$('dlAll').addEventListener('click',async()=>{
+  let root;
+  try{root=await window.showDirectoryPicker({id:'sinc-maps',mode:'readwrite'})}catch(e){return}
+  try{if(root.requestPermission&&await root.requestPermission({mode:'readwrite'})!=='granted')return}catch(e){}
+  run(root);
+});
+$('stop').addEventListener('click',()=>{if(job)job.ctrl.abort()});
+$('retry').addEventListener('click',()=>{if(job&&job.done)run(job.root,job.failed.filter(f=>f.n!=='(folder)').map(f=>({n:f.n,s:f.s,m:f.m})))});
+}
+</script>
+</body>
+</html>
