@@ -599,6 +599,7 @@ const staff=[
 (()=>{
   const el=document.getElementById('tipt'),nb=document.getElementById('tipn');if(!el)return;
   const tips=['Playing Modded Minecraft? Install the Linggango modpack from CurseForge before you join.','The Modded Minecraft address is sinc.kinetic.host.','Type !rtv in chat to vote for a new map.','Type !nominate in chat to put a map in the next vote.','Need a staff member in-game? Type !calladmin in chat.','Donors can type /mm or /equip in chat to pick a donor model.','Donate $15 or more on Ko-fi to get a custom tag with your own colors.','Download the maps ahead of time from the Maps page so you skip the loading screen downloads.','Grab our custom assets before you join so you load in faster.','Server #3 runs the wacky maps.','Hit Join now on a server card to launch straight into the game.','Open the weapon list to see what every custom weapon does before you equip it.','Slurs mean a permanent ban, even censored or "joking".','Got a problem with someone? Take it to staff privately instead of starting drama.'];
+  if(document.documentElement.classList.contains('ingame'))for(let k=tips.length-1;k>=0;k--)if(/Minecraft/.test(tips[k]))tips.splice(k,1);
   let i=Math.floor(Math.random()*tips.length);
   const show=()=>{el.textContent=tips[i]};
   const next=()=>{i=(i+1)%tips.length;show()};
@@ -930,6 +931,8 @@ html.ingame{scroll-padding-top:0}
 .ingame .cmds{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .ingame .cmds li{font-size:18px;background:#2a1a26;border-width:2px}
 .ingame .srv,.ingame .zero div{transform:none!important}
+/* In-game: only show the TF2 Classified servers */
+.ingame #servers .feat+.feat,.ingame #servers .also{display:none!important}
 </style>
 
 <style id="pride">
