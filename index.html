@@ -182,7 +182,7 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
 <section class="sec" id="servers">
   <div class="wrap">
     <h2>Our servers</h2>
-    <p class="lede">Hit <b>Join now</b> to launch the game straight into a server through Steam. You can also copy the address and paste it into your game; for TF2 Classified and Garry's Mod, open the console and type <code>connect</code> followed by the address.</p>
+    <p class="lede"><span class="web-only">Hit <b>Join now</b> to launch the game straight into a server through Steam. You can also copy the address and paste it into your game; for TF2 Classified and Garry's Mod, open the console and type <code>connect</code> followed by the address.</span><span class="ig-only">Want to hop to another one of our servers? Open the console and type <code>connect</code> followed by the address, or hit <b>Join now</b>.</span></p>
     <div class="feat">
     <div class="fhead"><span class="mtag">Main server</span><h3>TF2 Classified Custom Weapons</h3><p>Hundreds of custom weapons for all ten classes, from horses you can ride to flamethrowers that spray bees.</p></div>
     <div class="fast">
@@ -526,6 +526,13 @@ const srvCard=(s,i)=>`
   </article>`;
 const srvPut=(id,test)=>{document.getElementById(id).innerHTML=servers.map((s,i)=>test(s)?srvCard(s,i):'').join('')};
 srvPut('srvTf',s=>s.g==='TF2 Classified');srvPut('srvMc',s=>s.h==='mc');srvPut('srvMore',s=>s.h==='ut'||s.app===4000);
+if(document.documentElement.classList.contains('ingame'))document.getElementById('srvTf').insertAdjacentHTML('beforeend',`
+  <article class="srv others">
+    <span class="tag" style="background:#c9a0ff">Other servers</span>
+    <h3>We also run</h3>
+    <ul>${servers.filter(s=>s.g!=='TF2 Classified').map(s=>`<li><b>${esc(s.n)}</b><span>${esc(s.g)}${s.h==='mc'?' &middot; '+esc(s.a):''}</span></li>`).join('')}</ul>
+    <p class="hint">Addresses and how to join are on our website and in the Discord: <b>discord.gg/sinc</b></p>
+  </article>`);
 
 // Live player counts. Paste the status Worker's URL between the quotes once it's set up.
 const STATUS_URL='https://sinc-status.amberlbsn.workers.dev/';
@@ -933,6 +940,12 @@ html.ingame{scroll-padding-top:0}
 .ingame .srv,.ingame .zero div{transform:none!important}
 /* In-game: only show the TF2 Classified servers */
 .ingame #servers .feat+.feat,.ingame #servers .also{display:none!important}
+.ig-only{display:none}.ingame .ig-only{display:inline}.ingame .web-only{display:none}
+.ingame #servers .mtag{display:none}
+.others ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.others li{display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.others li b{font-size:17px}.others li span{font-size:14px;opacity:.85}
+.others .hint{margin-top:auto;padding-top:6px}
 </style>
 
 <style id="pride">
