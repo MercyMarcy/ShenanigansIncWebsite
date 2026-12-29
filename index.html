@@ -277,6 +277,7 @@ nav .btn.ghost{background:var(--card);color:var(--ink)}
   <div class="wrap">
     <h2>In-game rules</h2>
     <p class="lede">Welcome to Shenanigans Inc! Follow these rules to keep our TF2 Classified servers fun for everyone.</p>
+    <div class="vcnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg><div><b>Voice chat is recorded</b><p>Voice chat on our game servers is recorded and checked by a bot for slurs. Staff may listen to flagged clips. If you don&#39;t want to be recorded, please don&#39;t use voice chat.</p></div></div>
     <ol class="grules">
       <li><b>No slurs or hate speech</b><p>Homophobic or transphobic language, racial slurs and racism aren't allowed. That includes joking about, quoting or censoring slurs. General swearing is fine unless it's used to harass someone.</p></li>
       <li><b>No NSFW or offensive sprays</b><p>Sprays with nudity, revealing clothing, sexual content or racist content aren't allowed.</p></li>
@@ -345,6 +346,8 @@ footer a{color:#ff9cbf}
       <div><b>Slurs = permanent ban</b><p>Slurs targeting protected groups get you permanently banned. Censored, quoted or "joking" use still counts.</p></div>
       <div><b>NSFW = instant ban</b><p>This is a 16+ community. There's zero leniency for NSFW imagery, and posting it can get you banned on the spot.</p></div>
     </div>
+
+    <div class="vcnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg><div><b>Voice chat is recorded</b><p>Voice chat on our game servers is recorded and checked by a bot for slurs. Staff may listen to flagged clips. If you don&#39;t want to be recorded, please don&#39;t use voice chat.</p></div></div>
 
     <div class="cats" id="ruleList"></div>
 
@@ -1034,6 +1037,15 @@ p.swipe{display:block;font-size:14px;font-weight:700;margin:14px 0 0;opacity:.85
 .swipe{display:none}
 .cat summary{list-style:none}.cat summary::-webkit-details-marker{display:none}
 @media(min-width:701px){.cat summary{pointer-events:none}}
+</style>
+
+<style id="voice-note">
+.vcnote{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:#fff3a3;color:#111;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;padding:16px 20px;max-width:900px}
+.vcnote svg{flex:none;width:34px;height:34px;fill:#111;background:#ff5dd6;border:3px solid #111;border-radius:50%;padding:5px;box-sizing:content-box}
+.vcnote b{display:block;font:700 22px/1.1 'Passion One',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.vcnote p{margin:4px 0 0;font-size:17px}
+#game-rules .vcnote{margin-top:24px}
+.ingame .vcnote p{font-size:18px}
 </style>
 </body>
 </html>
